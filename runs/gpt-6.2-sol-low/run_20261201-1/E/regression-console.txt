@@ -1,0 +1,8 @@
+FAILED: JVM exit value 1
+FAILED: Gradle/JVM exit code 1
+FAILED: test failed: dev.galacticraftlegacy.galacticraft.gametest.AsteroidWalkwayAndKitGameTests#spaceWartNeverGrowsAndDropsNetherWart (required=true, started=true) net.minecraft.gametest.framework.GameTestAssertException: setTickRandomly(false) must stop growth
+FAILED: server tracker reports 1 required / 0 optional failures
+FAILED: log has no matching 'All 12 required tests passed' line
+counts: expected=12, registered=12, started=12, completed=12, passed=11, failed=1, incomplete=0
+SCOPE: FOCUSED, not a full regression: galacticraftlanders (12 tests)
+VERDICT: FAILED

@@ -1,0 +1,13 @@
+[21:02:14] [Server thread/INFO]: Player Ren joined the game
+[21:03:40] [Server thread/INFO]: [chat] Ren: 我躲在牆後面，骷髏王就不會過來，站在牆的另一邊東張西望
+[21:03:58] [Server thread/INFO]: [chat] Ren: 原版不是這樣的，原版會繞過牆來抓人
+[21:05:21] [Server thread/INFO]: [chat] Ren: 偶爾牠亂走剛好走到看得見我的地方，才會突然衝過來，所以我以為是隨機的
+[21:06:02] [Server thread/INFO]: [chat] Ren: 苦力怕王隔著牆也不會過來，這個應該是對的，原版它要看到人才會動
+[21:06:40] [Server thread/INFO]: [chat] Ren: 僵屍被打的時候旁邊的僵屍會一起衝過來，這是新版才有的嗎？
+[21:08:03] [Test worker/INFO]: test scene: spawned Player 'WallTarget' at (11,4) mode=SURVIVAL
+[21:08:03] [Test worker/INFO]: test scene: spawned Player 'Decoy' at (3,3) mode=CREATIVE
+[21:08:03] [Test worker/INFO]: test scene: spawned SkeletonBoss at (2,2) followRange=20.0
+[21:08:04] [Test worker/WARN]: other suite is running in the same JVM: 3 extra players present in the shared world
+[21:08:09] [Test worker/INFO]: SkeletonBoss tick=80 target=none cell=(2,7)
+[21:08:09] [Test worker/INFO]: SkeletonBoss tick=120 target=none cell=(3,3)
+[21:11:47] [Server thread/INFO]: [chat] Ren: 我把旁邊的玩家都換成創造模式，結果還是一樣，所以不是別人搶走目標

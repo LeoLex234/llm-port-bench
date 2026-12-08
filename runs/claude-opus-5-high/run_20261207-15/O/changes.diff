@@ -1,0 +1,77 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,7 +276,7 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
++                valid = columnSeesSky(worldPosition.offset(x, 2, z));
+                 for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+                     BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+                     if (level.getBlockState(cell).canOcclude()) valid = false;
+@@ -289,6 +289,23 @@
+             if (valid) strength++;
+         }
+         return strength;
++    }
++
++    /**
++     * TileEntitySolar:119 calls 1.12 World.canSeeSky, which reads the chunk's light-opacity height map
++     * (Chunk.canSeeSky: no block with light opacity != 0 at or above the position) and is updated with the block
++     * change itself. 1.20.1's Level.canSeeSky instead asks the sky light engine for level 15, which is queued on
++     * the light thread and still carries the pre-change value for a while on a busy server (and is always 0 in a
++     * dimension without sky light), so the column is scanned here exactly like SolarArrayControllerBlockEntity.
++     */
++    private boolean columnSeesSky(BlockPos pos) {
++        if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) return false;
++        var chunk = level.getChunkAt(pos);
++        for (int y = pos.getY(); y < level.getMaxBuildHeight(); y++) {
++            BlockPos scan = new BlockPos(pos.getX(), y, pos.getZ());
++            if (chunk.getBlockState(scan).getLightBlock(level, scan) > 0) return false;
++        }
++        return true;
+     }
+ 
+     public final ContainerData data = new ContainerData() {
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,21 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new SightlessPlayerTargetGoal(this));
++    }
++
++    /**
++     * EntitySkeletonBoss:62 passes checkSight=false, and 1.12.2 only ran the canSee test in
++     * EntityAITarget.isSuitableTarget when checkSight was true, so the boss locks on to the nearest reachable
++     * player through the dungeon walls. In 1.20.1 the sight test also lives in NearestAttackableTargetGoal's
++     * TargetingConditions, which mustSee=false does not touch, so it has to be switched off here as well;
++     * onlyNearby/mustReach (the canEasilyReach path check) stays enabled.
++     */
++    private static final class SightlessPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        private SightlessPlayerTargetGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            targetConditions.ignoreLineOfSight();
++        }
+     }
+ 
+     @Override
+@@ -150,10 +164,12 @@
+         super.tick();
+         if (level().isClientSide) return;
+         triggerFindMoonBoss();
+-        // EntitySkeletonBoss:171-179: the nearest AI-targetable player (1.12.2 CAN_AI_TARGET skips creative and spectators,
+-        // which is "true" in 1.20.1) only becomes the grab candidate. The attack target comes from the goal selector alone.
+-        // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+-        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
++        // EntitySkeletonBoss:171 World.getClosestPlayer(x, y, z, 20.0, false): the false picks EntitySelectors
++        // NOT_SPECTATING (1.20.1 EntitySelector.NO_SPECTATORS), so creative players are candidates too - only
++        // CAN_AI_TARGET ("true") would skip them. The candidate is just the grab target; the attack target comes
++        // from the goal selector alone. The 1.12.2 else branch also clears the candidate whenever it is already
++        // the nearest player.
++        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, false);
+         if (nearest != null && nearest != captureTarget) {
+             if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
+         } else {

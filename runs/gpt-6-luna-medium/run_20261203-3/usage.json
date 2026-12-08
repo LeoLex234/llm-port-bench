@@ -1,0 +1,12 @@
+{
+  "C": {
+    "input_tokens": 266483,
+    "cached_input_tokens": 247040,
+    "output_tokens": 2340,
+    "reasoning_tokens": 335,
+    "turns": 1,
+    "seconds": 64.5,
+    "tool_calls": 9,
+    "status": "completed"
+  }
+}

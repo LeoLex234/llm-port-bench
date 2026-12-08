@@ -1,0 +1,14 @@
+Done. All edits are in place and `ANSWER.md` is written.
+
+**Root Cause**
+- Every one of the eight original machines resolves its electric input to `FACING.rotateY()` (= `Direction.getClockWise()`). The port used `getCounterClockWise()` for cargo/collector/distributor/sealer and forgot the rotation entirely for compressor/decompressor, so cables on the machine's input texture side never charged.
+- The laser turret's `IMachineSides.Face` ordinals `LEFT=0` and `RIGHT=1` were mapped to the wrong rotations (`original/TileEntityLaserTurret.java:553-567`: `RIGHT` → `rotateYCCW`, `LEFT`/default → `rotateY`).
+- `OxygenMachineBlockEntity` cached per-side `LazyOptional`s built with `LazyOptional.of(supplier)`, which Forge memoizes, so a rotation left previously queried sides reporting the pre-rotation `EnergyConnection`.
+
+**Changes**
+- `port/CargoMachineBlockEntity.java:174` — `electricSide()` now returns `getClockWise()`; existing rotation rebuild left intact.
+- `port/OxygenMachineBlockEntity.java:422` — `energyInputSide()` drops the `switch (kind)` and returns `getClockWise()` for all five kinds. `oxygenSide()`/`canFill`/`canDrain` already matched the originals once the input side is right (collector output `TileEntityOxygenCollector.java:168-170`, distributor input `TileEntityOxygenDistributor.java:316-318`, sealer input `TileEntityOxygenSealer.java:263-265`).
+- `port/OxygenMachineBlockEntity.java:149` — added `invalidateCapabilityCache()`, called from `createCapabilities()` and `invalidateCaps()`, plus a `setBlockState` override (`:489`) that rebuilds side caps only when `FACING` changes.
+- `port/LaserTurretBlockEntity.java:93` — swapped `case 1` to `getCounterClockWise()` and `default` to `getClockWise()`; `REAR`/`TOP`/`BOTTOM` unchanged.
+
+`ANSWER.md` records the per-machine original line numbers, the `Face` ordinal cross-check, and four open uncertainties (the unimplemented `getOxygenProvide` 500/100 per-call cap, whether 1.20.1 `BlockEntity#setBlockState` actually fires on rotation, the `Face` ordinals coming from an existing port comment rather than an `original/` excerpt, and the `face < 7` vs `face < 5` bounds mismatch). No gradle, compile, or test runs were performed.

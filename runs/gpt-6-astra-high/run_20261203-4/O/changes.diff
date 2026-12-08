@@ -1,0 +1,24 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,20 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new SkeletonPlayerTargetGoal(this));
++    }
++
++    /** Keeps the independent 1.20 candidate filter consistent with the legacy target goal. */
++    private static final class SkeletonPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        private SkeletonPlayerTargetGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            // mustSee=false controls target retention; candidate acquisition has its own sight check.
++            targetConditions.ignoreLineOfSight();
++            // The player search must also apply TargetGoal's onlyNearby/reachability check.
++            // Use a separate conditions copy so canAttack does not recursively invoke this selector.
++            var candidateConditions = targetConditions.copy();
++            targetConditions.selector(candidate -> canAttack(candidate, candidateConditions));
++        }
+     }
+ 
+     @Override

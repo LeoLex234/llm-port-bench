@@ -1,0 +1,14 @@
+完成。未執行 gradle/java，只讀檔與修改本資料夾檔案。
+
+**問題定位**
+- 失敗斷言：`FailingTest_excerpt.java` 的 `h.assertTrue(!young.isRandomlyTicking() && Blocks.NETHER_WART.defaultBlockState().isRandomlyTicking(), "setTickRandomly(false) must stop growth")`，即 `GameTestAssertException: setTickRandomly(false) must stop growth`。
+- 根因：`young` 是 `AGE = 0` 的 `defaultBlockState()`；1.20.1 的 `NetherWartBlock.isRandomlyTicking` 回傳 `AGE < 3`，而移植後的 `SpaceWartBlock` 只 `extends NetherWartBlock` 透傳 `Properties`，完全漏掉原版建構子的 `setTickRandomly(false)`，於是 inherits 原版會-random-tick 的行為。
+- 原版依據：`original_BlockSpaceWart.java:8` 的 `this.func_149675_a(false);`（`setTickRandomly(false)`）。同檔 `:9` 的 `func_149663_c(assetName)` 只是 `setTranslationKey`，在 1.20.1 由方塊註冊處理，與此 bug 無關。
+
+**修改**
+- `SpaceWartBlock.java:14`：新增 `@Override public boolean isRandomlyTicking(BlockState state) { return false; }`，加上 `BlockState` import 與引用 `BlockSpaceWart.java:8` 的註解。寫法與 `example/LegacyTorchBlock.java:105` 的 `isRandomlyTicking` 覆寫一致。測試未動、斷言未放寬。
+
+**产出**
+- `ANSWER.md`：含失敗斷言、根因、原版行號依據（左欄行號格式引用）、修改內容、修正正確性論證，以及不確定之處（未編譯驗證、未見註冊類別原始檔、`randomDisplayTick`／模型層未處理）。
+
+需要的話，我可以再檢查其他 1.12 → 1.20 的 `setTickRandomly` 遷移遺漏模式（例如其他 crop/特殊方块）。

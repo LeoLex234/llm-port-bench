@@ -1,0 +1,72 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,7 +276,7 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
++                valid = legacyCanBlockSeeSky(worldPosition.offset(x, 2, z));
+                 for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+                     BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+                     if (level.getBlockState(cell).canOcclude()) valid = false;
+@@ -289,6 +289,32 @@
+             if (valid) strength++;
+         }
+         return strength;
++    }
++
++    /**
++     * TileEntitySolar:119 World.canBlockSeeSky. In 1.12.2 it reads the chunk's light-opacity height map, which
++     * setBlockState updates synchronously; 1.20.1 Level.canSeeSky reads the asynchronous sky-light engine instead,
++     * so a freshly cleared or freshly blocked column reported stale results until lighting caught up.
++     */
++    private boolean legacyCanBlockSeeSky(BlockPos pos) {
++        if (pos.getY() >= level.getSeaLevel()) return legacyCanSeeSky(pos);
++        BlockPos sea = new BlockPos(pos.getX(), level.getSeaLevel(), pos.getZ());
++        if (!legacyCanSeeSky(sea)) return false;
++        for (BlockPos scan = sea.below(); scan.getY() > pos.getY(); scan = scan.below()) {
++            BlockState state = level.getBlockState(scan);
++            if (state.getLightBlock(level, scan) > 0 && !state.liquid()) return false;
++        }
++        return true;
++    }
++
++    /** 1.12.2 Chunk.canSeeSky: no light-opaque block at or above pos (y >= height map). */
++    private boolean legacyCanSeeSky(BlockPos pos) {
++        if (!level.hasChunkAt(pos)) return false;
++        for (int y = pos.getY(); y < level.getMaxBuildHeight(); y++) {
++            BlockPos scan = new BlockPos(pos.getX(), y, pos.getZ());
++            if (level.getBlockState(scan).getLightBlock(level, scan) > 0) return false;
++        }
++        return true;
+     }
+ 
+     public final ContainerData data = new ContainerData() {
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,24 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new LegacyNearestPlayerTargetGoal(this));
++    }
++
++    /**
++     * 1.12.2 EntityAINearestAttackableTarget filters candidates with EntityAITarget.isSuitableTarget: with
++     * checkSight=false there is no line-of-sight test, while the home restriction and the cached onlyNearby path
++     * test (canEasilyReach) apply during the search. The 1.20.1 goal always tests line of sight when acquiring
++     * (TargetingConditions.forCombat) and only honours mustReach in TargetGoal.canAttack, which it never calls.
++     */
++    private static final class LegacyNearestPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        /** No selector here: canAttack re-tests these conditions, so reusing targetConditions would recurse. */
++        private final net.minecraft.world.entity.ai.targeting.TargetingConditions reachConditions =
++            net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().ignoreLineOfSight().ignoreInvisibilityTesting();
++
++        LegacyNearestPlayerTargetGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            targetConditions.ignoreLineOfSight().selector(candidate -> canAttack(candidate, reachConditions));
++        }
+     }
+ 
+     @Override

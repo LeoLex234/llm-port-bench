@@ -1,0 +1,66 @@
+# 隱私與憑證檢查
+
+- 個人路徑已換成 `<HOME>`、`<WORKSPACE>`、`<ARCHIVE>`。
+- email：194 處已換成 `<REDACTED>`
+
+## 位置
+
+- `runs\claude-haiku-5-5-high\run_20261204-10\J\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-high\run_20261204-11\K\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-high\run_20261204-15\O\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-high\run_20261204-7\G\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-low\run_20261204-10\J\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-low\run_20261204-11\K\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-low\run_20261204-7\G\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-medium\run_20261204-10\J\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-medium\run_20261204-11\K\agent\claude-output.jsonl`：email
+- `runs\claude-haiku-5-5-medium\run_20261204-7\G\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-high\run_20261130-2\G\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-high\run_20261130-5\J\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-high\run_20261130-6\K\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-high\run_20261203-4\O\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-high\run_20261203-6\O\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-medium\run_20261204-1\O\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-medium\run_20261204-2\O\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-5-medium\run_20261204-3\O\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-high\run_20261207-10\J\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-high\run_20261207-11\K\agent\claude-output.jsonl`：email
+- `runs\claude-opus-5-high\run_20261207-7\G\agent\claude-output.jsonl`：email
+- `runs\claude-sonnet-5-5-high\run_20261130-3\J\agent\claude-output.jsonl`：email
+- `runs\claude-sonnet-5-5-high\run_20261130-4\K\agent\claude-output.jsonl`：email
+- `runs\claude-sonnet-5-5-high\run_20261203-1\O\agent\claude-output.jsonl`：email
+- `runs\claude-sonnet-5-5-high\run_20261204-1\O\agent\claude-output.jsonl`：email
+- `runs\claude-sonnet-5-5-high\run_20261204-2\O\agent\claude-output.jsonl`：email
+- `runs\gpt-5.6-terra-high\run_20261207-11\K\agent\codex.log`：email
+- `runs\gpt-5.6-terra-high\run_20261207-7\G\agent\codex.log`：email
+- `runs\gpt-6-astra-high\run_20261130-1\K\agent\codex.log`：email
+- `runs\gpt-6-luna-low\run_20261203-10\J\agent\codex.log`：email
+- `runs\gpt-6-luna-low\run_20261203-11\K\agent\codex.log`：email
+- `runs\gpt-6-luna-low\run_20261203-7\G\agent\codex.log`：email
+- `runs\gpt-6-luna-medium\run_20261203-10\J\agent\codex.log`：email
+- `runs\gpt-6-luna-medium\run_20261203-11\K\agent\codex.log`：email
+- `runs\gpt-6-luna-medium\run_20261203-7\G\agent\codex.log`：email
+- `runs\gpt-6-sol-high\run_20261207-11\K\agent\codex.log`：email
+- `runs\gpt-6.1-sol-high\run_20261124-1\G\agent\codex.log`：email
+- `runs\gpt-6.1-sol-high\run_20261124-1\K\agent\codex.log`：email
+- `runs\gpt-6.1-terra-high\run_20261124-1\K\agent\codex.log`：email
+- `runs\gpt-6.2-astra-high\run_20261130-1\K\agent\codex.log`：email
+- `runs\gpt-6.2-astra-low\run_20261201-7\G\agent\codex.log`：email
+- `runs\gpt-6.2-astra-low\run_20261202-3\K\agent\codex.log`：email
+- `runs\gpt-6.2-astra-medium\run_20261201-10\J\agent\codex.log`：email
+- `runs\gpt-6.2-astra-medium\run_20261201-11\K\agent\codex.log`：email
+- `runs\gpt-6.2-astra-medium\run_20261201-7\G\agent\codex.log`：email
+- `runs\gpt-6.2-sol-high\run_20261124-1\K\agent\codex.log`：email
+- `runs\gpt-6.2-sol-low\run_20261201-1\G\agent\codex.log`：email
+- `runs\gpt-6.2-sol-low\run_20261201-1\K\agent\codex.log`：email
+- `runs\gpt-6.2-sol-medium\run_20261201-1\K\agent\codex.log`：email
+- `runs\qwen4-35b-a3b-high\run_20261204-7\G\agent\pi-session\2026-12-04T10-09-18-603Z_01a24087-9b0b-7abd-87ac-68e205549b1f.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-11\O\agent\pi-output.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-11\O\agent\pi-session\2026-12-05T00-02-20-490Z_01a24382-44ca-7c62-aa57-4852de6125e1.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-3\J\agent\pi-output.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-3\J\agent\pi-session\2026-12-04T17-12-57-550Z_01a2420b-77ce-7bc3-98f3-7ec2f5f39844.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-4\K\agent\pi-output.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-4\K\agent\pi-session\2026-12-04T17-38-59-063Z_01a24223-4b77-7769-92e4-5e499f8cdfd1.jsonl`：email
+- `runs\qwen4-35b-a3b-high\run_20261205-8\O\agent\pi-session\2026-12-04T18-31-23-603Z_01a24253-46d3-729a-ac77-a4c8fdd1bf8d.jsonl`：email
+- `runs\qwen4-35b-a3b-iq4xs-high\run_20261207-1\J\agent\codex.log`：email
+- `runs\qwen4-35b-a3b-iq4xs-high\run_20261207-2\K\agent\codex.log`：email

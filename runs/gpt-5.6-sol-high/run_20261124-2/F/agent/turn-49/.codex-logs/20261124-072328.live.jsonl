@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20ab8-bac9-7543-9434-da67fff3b50c"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"read_file\",\"arguments\":{\"path\":\"gradle.log\",\"offset\":163,\"limit\":400}},{\"name\":\"read_file\",\"arguments\":{\"path\":\"gradle.log\",\"offset\":563,\"limit\":400}},{\"name\":\"read_file\",\"arguments\":{\"path\":\"gradle.log\",\"offset\":963,\"limit\":400}},{\"name\":\"read_file\",\"arguments\":{\"path\":\"gradle.log\",\"offset\":1363,\"limit\":400}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":18866,"cached_input_tokens":13440,"cache_write_input_tokens":0,"output_tokens":155,"reasoning_output_tokens":52}}

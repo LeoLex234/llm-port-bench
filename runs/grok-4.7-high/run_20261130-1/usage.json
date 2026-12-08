@@ -1,0 +1,112 @@
+{
+  "A": {
+    "input_tokens": 20010,
+    "cached_input_tokens": 58368,
+    "output_tokens": 7486,
+    "reasoning_tokens": 5211,
+    "turns": 5,
+    "seconds": 78.625,
+    "tool_calls": 0,
+    "status": "completed"
+  },
+  "B": {
+    "input_tokens": 20570,
+    "cached_input_tokens": 97152,
+    "output_tokens": 6477,
+    "reasoning_tokens": 4349,
+    "turns": 6,
+    "seconds": 65.313,
+    "tool_calls": 0,
+    "status": "completed"
+  },
+  "C": {
+    "input_tokens": 19951,
+    "cached_input_tokens": 122368,
+    "output_tokens": 6942,
+    "reasoning_tokens": 4559,
+    "turns": 7,
+    "seconds": 76.313,
+    "tool_calls": 0,
+    "status": "completed"
+  },
+  "D": {
+    "input_tokens": 20702,
+    "cached_input_tokens": 179584,
+    "output_tokens": 5546,
+    "reasoning_tokens": 4208,
+    "turns": 10,
+    "seconds": 93.125,
+    "tool_calls": 0,
+    "status": "completed"
+  },
+  "E": {
+    "input_tokens": 10781,
+    "cached_input_tokens": 72320,
+    "output_tokens": 5749,
+    "reasoning_tokens": 3727,
+    "turns": 5,
+    "seconds": 77.5,
+    "tool_calls": 0,
+    "status": "completed"
+  },
+  "F": {
+    "input_tokens": 61484,
+    "cached_input_tokens": 387584,
+    "output_tokens": 23507,
+    "reasoning_tokens": 19971,
+    "turns": 10,
+    "seconds": 343.172,
+    "tool_calls": 0,
+    "status": "completed"
+  },
+  "G": {
+    "input_tokens": 59980,
+    "cached_input_tokens": 268416,
+    "output_tokens": 51581,
+    "reasoning_tokens": 46994,
+    "turns": 7,
+    "seconds": 664.375,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "H": {
+    "input_tokens": 6150,
+    "cached_input_tokens": 7296,
+    "output_tokens": 150,
+    "reasoning_tokens": 83,
+    "turns": 1,
+    "seconds": 6.203,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "I": {
+    "input_tokens": 6153,
+    "cached_input_tokens": 7296,
+    "output_tokens": 153,
+    "reasoning_tokens": 79,
+    "turns": 1,
+    "seconds": 6.453,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "J": {
+    "input_tokens": 6153,
+    "cached_input_tokens": 7296,
+    "output_tokens": 159,
+    "reasoning_tokens": 83,
+    "turns": 1,
+    "seconds": 6.172,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "K": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 2.219,
+    "tool_calls": 0,
+    "status": "backend_error"
+  }
+}

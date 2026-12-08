@@ -1,0 +1,96 @@
+同一個專案、不同時間的 GameTest 執行紀錄摘錄（runGameTestServer 的 latest.log）。回歸 = 全部命名空間；聚焦 = 只跑部分命名空間。
+每次執行之間程式碼有小幅變動，測試訊息的內容因此略有不同。有些失敗是負載造成的偶發狀況，有些是真正的 bug；目前提供的程式碼裡仍可能有尚未修好的問題。
+
+===== 回歸 1 =====
+[18:31:32] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 30724ms or 614 ticks behind
+[18:32:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 60997ms or 1219 ticks behind
+[18:36:17] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 193734ms or 3874 ticks behind
+[18:45:28] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 536042ms or 10720 ticks behind
+[18:49:33] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 230046ms or 4600 ticks behind
+[18:53:13] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 205659ms or 4113 ticks behind
+[19:01:58] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 509804ms or 10196 ticks behind
+[19:05:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 168837ms or 3376 ticks behind
+[19:05:22] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5386ms or 107 ticks behind
+[19:07:24] [Server thread/INFO] [minecraft/GameTestServer]: All 837 required tests passed :)
+
+===== 回歸 2 =====
+[19:18:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 32586ms or 651 ticks behind
+[19:18:15] [Server thread/ERROR] [minecraft/LogTestReporter]: basicsolarmeasureseachblockedcellandbuildstenparts failed! Nine clear cells
+[19:19:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 56012ms or 1120 ticks behind
+[19:22:28] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 167015ms or 3340 ticks behind
+[19:29:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 378843ms or 7576 ticks behind
+[19:32:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 170524ms or 3410 ticks behind
+[19:35:01] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 158839ms or 3176 ticks behind
+[19:43:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 470067ms or 9401 ticks behind
+[19:46:25] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 184067ms or 3681 ticks behind
+[19:46:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5141ms or 102 ticks behind
+[19:48:58] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+===== 回歸 3 =====
+[20:00:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 33831ms or 676 ticks behind
+[20:01:58] [Server thread/ERROR] [minecraft/LogTestReporter]: tiertwomarsandhomepreservethirtysixslots failed! Mars pad entity sections never became ready: BlockPos{x=706, y=120, z=201}
+[20:02:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 93336ms or 1866 ticks behind
+[20:05:24] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 169764ms or 3395 ticks behind
+[20:14:23] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 523932ms or 10478 ticks behind
+[20:19:44] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 306007ms or 6120 ticks behind
+[20:24:17] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 257660ms or 5153 ticks behind
+[20:34:01] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 569105ms or 11382 ticks behind
+[20:38:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 226460ms or 4529 ticks behind
+[20:38:25] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 8133ms or 162 ticks behind
+[20:42:30] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+===== 回歸 4 =====
+[20:52:26] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 42013ms or 840 ticks behind
+[20:53:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 64653ms or 1293 ticks behind
+[20:56:38] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 157166ms or 3143 ticks behind
+[21:04:11] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 438582ms or 8771 ticks behind
+[21:08:30] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 243361ms or 4867 ticks behind
+[21:12:00] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 195537ms or 3910 ticks behind
+[21:20:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 519596ms or 10391 ticks behind
+[21:23:52] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 162843ms or 3256 ticks behind
+[21:24:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 7531ms or 150 ticks behind
+[21:26:44] [Server thread/INFO] [minecraft/GameTestServer]: All 837 required tests passed :)
+
+===== 聚焦 A =====
+[15:30:23] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 14459ms or 289 ticks behind
+[15:30:44] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletoncaptiveswingsandpreventsarrows failed! Capture failed
+[15:30:44] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall
+[15:30:45] [Server thread/INFO] [minecraft/GameTestServer]: 2 required tests failed :(
+
+===== 聚焦 B =====
+[15:33:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 20571ms or 411 ticks behind
+[15:35:53] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosscapturesandthrowsitsplayertarget failed! Skeleton Boss did not capture its active target
+[15:38:03] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 232590ms or 4651 ticks behind
+[15:38:27] [Server thread/ERROR] [minecraft/LogTestReporter]: refinerypipeloaderrocketchain failed! Cannot invoke "dev.galacticraftlegacy.galacticraft.common.blockentity.FluidPipeBlockEntity.buffer()" because the return value of "net.minecraft.gametest.framework.GameTestHelper.getBlockEntity(net.minecraft.core.BlockPos)" is null
+[15:38:27] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6581ms or 131 ticks behind
+[15:38:40] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall
+[15:38:40] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletoncaptiveswingsandpreventsarrows failed! Capture failed
+[15:38:44] [Server thread/INFO] [minecraft/GameTestServer]: 4 required tests failed :(
+
+===== 聚焦 C =====
+[15:44:54] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 24403ms or 488 ticks behind
+[15:45:14] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall
+[15:45:14] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+===== 聚焦 D =====
+[19:28:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 9742ms or 194 ticks behind
+[19:28:57] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 10515ms or 210 ticks behind
+[19:29:09] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall: ai=true ground=true dist=11.78871 path=true
+[19:29:10] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+===== 聚焦 E =====
+[19:41:13] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5587ms or 111 ticks behind
+[19:41:51] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 22215ms or 444 ticks behind
+[19:42:06] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall: ai=true ground=true dist=8.062258 path=true
+[19:43:18] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 67346ms or 1346 ticks behind
+[19:43:18] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+===== 聚焦 F =====
+[22:52:35] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 11997ms or 239 ticks behind
+[22:52:45] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall: ai=true ground=false dist=8.0 path=false lockedTarget=none
+[22:52:45] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+
+===== 聚焦 G =====
+[22:57:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 19155ms or 383 ticks behind
+[22:57:28] [Server thread/ERROR] [minecraft/LogTestReporter]: skeletonbosstargetsplayerbehindwall failed! Skeleton did not target the player behind the wall: ai=true ground=true dist=7.821067 path=true lockedTarget=none
+[22:57:28] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(

@@ -1,0 +1,1 @@
+原版 `original_TileEntityLaunchController.java` 第 399–401 行從方塊的 `FACING` 取得朝向，第 405–406 行則以 `func_176746_e()` 順時針旋轉該方向作為電力輸入面。移植版的初始電力側面設定及方向性 energy capability 查詢都誤用了逆時針旋轉，導致輸入面落在相反的側邊。這兩處現已改用 `getClockWise()`，與原版的輸入方向一致。依任務要求未執行 Gradle、編譯或測試，因此實際遊戲內充電行為尚未驗證。

@@ -1,0 +1,1 @@
+original/textures/blocks/solarsystem/io/io_bricks.png

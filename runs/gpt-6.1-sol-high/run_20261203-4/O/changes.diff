@@ -1,0 +1,92 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -1,10 +1,11 @@
+ package dev.galacticraftlegacy.galacticraft.common.entity;
+ 
+ import net.minecraft.world.entity.EntityType;
++import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.ai.goal.FloatGoal;
++import net.minecraft.world.entity.ai.goal.Goal;
+ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+-import net.minecraft.world.entity.ai.goal.RangedAttackGoal;
+ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+@@ -77,15 +78,61 @@
+     @Override
+     protected void registerGoals() {
+         goalSelector.addGoal(1, new FloatGoal(this));
+-        // The 1.12.2 boss used EntityAIArrowAttack directly and did not require a held bow.
+-        goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0D, 25, 10.0F));
++        // GC's EntityAIArrowAttack keeps approaching even inside its firing range.
++        goalSelector.addGoal(2, new LegacyArrowAttackGoal());
+         // EntitySkeletonBoss:58-59 EntityAIWander(1.0) and EntityAIWatchClosest(8.0F).
+         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, WANDER_SPEED));
+         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, WATCH_DISTANCE));
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        // Acquisition has its own sight condition in 1.20.1, separate from TargetGoal's mustSee flag.
++        targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, false, true) {
++            { targetConditions.ignoreLineOfSight(); }
++        });
++    }
++
++    /** Galacticraft's EntityAIArrowAttack, rather than vanilla's stop-in-range ranged goal. */
++    private final class LegacyArrowAttackGoal extends Goal {
++        private LivingEntity attackTarget;
++        private int attackTime = -1;
++
++        private LegacyArrowAttackGoal() {
++            setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
++        }
++
++        @Override public boolean canUse() {
++            LivingEntity target = getTarget();
++            if (target == null) return false;
++            attackTarget = target;
++            return true;
++        }
++
++        @Override public boolean canContinueToUse() {
++            return canUse() || !getNavigation().isDone();
++        }
++
++        @Override public void stop() {
++            attackTarget = null;
++            attackTime = -1;
++        }
++
++        @Override public boolean requiresUpdateEveryTick() { return true; }
++
++        @Override public void tick() {
++            double distanceSqr = distanceToSqr(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ());
++            boolean visible = getSensing().hasLineOfSight(attackTarget);
++            getNavigation().moveTo(attackTarget, 1.0D);
++            getLookControl().setLookAt(attackTarget, 30.0F, 30.0F);
++            if (--attackTime == 0) {
++                if (distanceSqr > 100.0D || !visible) return;
++                float power = net.minecraft.util.Mth.clamp((float)Math.sqrt(distanceSqr) / 10.0F, 0.1F, 1.0F);
++                performRangedAttack(attackTarget, power);
++                attackTime = 25;
++            } else if (attackTime < 0) {
++                attackTime = 25;
++            }
++        }
+     }
+ 
+     @Override
+@@ -155,7 +202,10 @@
+         // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+         Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
+         if (nearest != null && nearest != captureTarget) {
+-            if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
++            if (distanceToSqr(nearest) < 400.0D) {
++                getNavigation().stop();
++                captureTarget = nearest;
++            }
+         } else {
+             captureTarget = null;
+         }

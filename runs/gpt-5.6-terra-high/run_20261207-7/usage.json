@@ -1,0 +1,12 @@
+{
+  "G": {
+    "input_tokens": 1298045,
+    "cached_input_tokens": 1219584,
+    "output_tokens": 11154,
+    "reasoning_tokens": 3770,
+    "turns": 1,
+    "seconds": 327.234,
+    "tool_calls": 22,
+    "status": "completed"
+  }
+}

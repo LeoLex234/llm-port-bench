@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20aa6-7711-7ad3-b51d-78d0f2a71071"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"list_dir\",\"arguments\":{\"path\":\"\"}},{\"name\":\"read_file\",\"arguments\":{\"path\":\"port/dimension_type/mars.json\",\"offset\":0,\"limit\":200}},{\"name\":\"read_file\",\"arguments\":{\"path\":\"port/dimension_type/venus.json\",\"offset\":0,\"limit\":200}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":18426,"cached_input_tokens":10496,"cache_write_input_tokens":0,"output_tokens":102,"reasoning_output_tokens":24}}

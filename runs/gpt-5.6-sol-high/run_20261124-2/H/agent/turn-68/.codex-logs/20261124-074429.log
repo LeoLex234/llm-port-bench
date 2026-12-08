@@ -1,0 +1,10 @@
+﻿# cwd=<HOME>\llm\eval\bench\.bench-run-42eb474ac8444f15aa9b7b3e316b5e83\.agent-H\empty mode=read-only resume=False
+# codex exec -c "model_reasoning_effort=\"high\"" -m gpt-5.6-sol -s read-only -C <HOME>\llm\eval\bench\.bench-run-42eb474ac8444f15aa9b7b3e316b5e83\.agent-H\empty --json --color never -o <HOME>\llm\eval\bench\.bench-run-42eb474ac8444f15aa9b7b3e316b5e83\.agent-H\turn-68\.codex-logs\20261124-074429.last.txt - --skip-git-repo-check --ignore-user-config -c features.shell_tool=false -c features.plugins=false -c mcp_servers={} -c approval_policy=never
+{"type":"thread.started","thread_id":"01a20acb-f8f6-78f3-890b-a5e8ee69b299"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"list_dir\",\"arguments\":{\"path\":\"\"}},{\"name\":\"list_dir\",\"arguments\":{\"path\":\"original\"}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":13555,"cached_input_tokens":13440,"cache_write_input_tokens":0,"output_tokens":52,"reasoning_output_tokens":14}}
+
+# --- stderr ---
+
+EXIT_CODE=0

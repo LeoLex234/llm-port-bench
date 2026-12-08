@@ -1,0 +1,1 @@
+{"operations":[{"name":"list_dir","arguments":{"path":"original"}},{"name":"read_file","arguments":{"path":"original/WorldUtil.java","offset":0,"limit":200}},{"name":"read_file","arguments":{"path":"port/RocketTravel.java","offset":200,"limit":200}}],"done":false}

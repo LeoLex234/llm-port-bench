@@ -1,0 +1,22 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -150,12 +150,14 @@
+         super.tick();
+         if (level().isClientSide) return;
+         triggerFindMoonBoss();
+-        // EntitySkeletonBoss:171-179: the nearest AI-targetable player (1.12.2 CAN_AI_TARGET skips creative and spectators,
+-        // which is "true" in 1.20.1) only becomes the grab candidate. The attack target comes from the goal selector alone.
+-        // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+-        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
++        // EntitySkeletonBoss:171-179 tracks the nearest non-spectator, including creative players.
++        // The path query is separate from the attack target chosen by the goal selector.
++        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, false);
+         if (nearest != null && nearest != captureTarget) {
+-            if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
++            if (distanceToSqr(nearest) < 400.0D) {
++                getNavigation().createPath(nearest, 0);
++                captureTarget = nearest;
++            }
+         } else {
+             captureTarget = null;
+         }

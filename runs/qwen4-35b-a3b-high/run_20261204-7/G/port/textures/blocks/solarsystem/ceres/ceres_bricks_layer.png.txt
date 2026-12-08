@@ -1,0 +1,1 @@
+original/textures/blocks/solarsystem/ceres/ceres_bricks_layer.png

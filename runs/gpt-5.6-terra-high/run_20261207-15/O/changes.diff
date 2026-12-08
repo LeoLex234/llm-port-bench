@@ -1,0 +1,79 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -80,9 +80,9 @@
+         // The 1.12.2 boss used EntityAIArrowAttack directly and did not require a held bow.
+         goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0D, 25, 10.0F));
+         // EntitySkeletonBoss:58-59 EntityAIWander(1.0) and EntityAIWatchClosest(8.0F).
+-        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, WANDER_SPEED));
+-        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, WATCH_DISTANCE));
+-        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
++        goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, WANDER_SPEED));
++        goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, WATCH_DISTANCE));
++        goalSelector.addGoal(3, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
+@@ -122,8 +122,8 @@
+ 
+     /** Captures only the boss's active player target and preserves the legacy 20-tick recovery delay. */
+     public boolean tryCaptureTarget(Player player) {
+-        // EntitySkeletonBoss:114-120: AI enabled, no passenger, timers at zero, the tracked player, deathTicks == 0.
+-        if (level().isClientSide || isNoAi() || isDeadOrDying() || bossDeathTicks() != 0 || isVehicle()
++        // EntitySkeletonBoss:114-120: no passenger, timers at zero, the tracked player, deathTicks == 0.
++        if (level().isClientSide || isDeadOrDying() || bossDeathTicks() != 0 || isVehicle()
+             || postThrowDelay != 0 || throwTimer != 0 || captureTarget != player || !player.isAlive()) return false;
+         if (!player.startRiding(this, true)) return false;
+         playToNearbyPlayers(dev.galacticraftlegacy.galacticraft.registry.GCSounds.BOSS_LAUGH.get(), 10.0F, 0.2F);
+@@ -147,28 +147,31 @@
+ 
+     @Override
+     public void tick() {
++        if (!level().isClientSide) {
++            // EntitySkeletonBoss.onLivingUpdate performs these before its superclass processes
++            // movement and player collision, so playerTouch sees this tick's grab candidate.
++            triggerFindMoonBoss();
++            // EntitySkeletonBoss:171-179: getClosestPlayer(..., false) supplies the candidate; this is distinct from
++            // the combat target selected by the goal selector.
++            // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
++            Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, false);
++            if (nearest != null && nearest != captureTarget) {
++                if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
++            } else {
++                captureTarget = null;
++            }
++            // IIgnoreShift (EntitySkeletonBoss:278-281, PlayerServer:44): sneaking must not dismount the captive.
++            if (getFirstPassenger() instanceof Player captive && captive.isShiftKeyDown()) captive.setShiftKeyDown(false);
++            if (throwTimer > 0) throwTimer--;
++            if (postThrowDelay > 0) postThrowDelay--;
++            if (isVehicle() && throwTimer == 0) beginPassengerThrow();
++            if (pendingThrownEntity != null && postThrowDelay == 18) {
++                launchThrownEntity(pendingThrownEntity);
++                pendingThrownEntity = null;
++            }
++            syncThrowAnimation();
++        }
+         super.tick();
+-        if (level().isClientSide) return;
+-        triggerFindMoonBoss();
+-        // EntitySkeletonBoss:171-179: the nearest AI-targetable player (1.12.2 CAN_AI_TARGET skips creative and spectators,
+-        // which is "true" in 1.20.1) only becomes the grab candidate. The attack target comes from the goal selector alone.
+-        // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+-        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
+-        if (nearest != null && nearest != captureTarget) {
+-            if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
+-        } else {
+-            captureTarget = null;
+-        }
+-        // IIgnoreShift (EntitySkeletonBoss:278-281, PlayerServer:44): sneaking must not dismount the captive.
+-        if (getFirstPassenger() instanceof Player captive && captive.isShiftKeyDown()) captive.setShiftKeyDown(false);
+-        if (throwTimer > 0) throwTimer--;
+-        if (postThrowDelay > 0) postThrowDelay--;
+-        if (isVehicle() && throwTimer == 0) beginPassengerThrow();
+-        if (pendingThrownEntity != null && postThrowDelay == 18) {
+-            launchThrownEntity(pendingThrownEntity);
+-            pendingThrownEntity = null;
+-        }
+-        syncThrowAnimation();
+     }
+ 
+     /** The player the grab test currently accepts (EntitySkeletonBoss.targetEntity). */

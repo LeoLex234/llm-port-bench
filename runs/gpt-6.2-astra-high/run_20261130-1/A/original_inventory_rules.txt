@@ -1,0 +1,6 @@
+Original synthetic inventory contract
+Accept an addition if the new total equals capacity; reject additions that exceed it.
+Adding to a populated stack increases its current count by the amount added.
+Removing returns the smaller of the requested count and the count on hand.
+Remove the stack's key when its remaining count is zero.
+List stacks by count descending and break ties by name ascending.

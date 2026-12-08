@@ -1,0 +1,94 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,11 +276,7 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
+-                for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+-                    BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+-                    if (level.getBlockState(cell).canOcclude()) valid = false;
+-                }
++                valid = basicSolarCellClear(worldPosition.offset(x, 2, z));
+             } else for (int d = 0; d < 100; d++) {
+                 BlockPos cell = worldPosition.offset(x + (int)(d * sin), 3 + (int)(d * cos), z);
+                 // Unloaded cells are unknown and cannot count as clear sky.
+@@ -289,6 +285,21 @@
+             if (valid) strength++;
+         }
+         return strength;
++    }
++
++    private boolean basicSolarCellClear(BlockPos panel) {
++        if (!level.hasChunkAt(panel) || level.isOutsideBuildHeight(panel)) return false;
++        var chunk = level.getChunkAt(panel);
++        var cell = panel.mutable();
++        // Legacy canSeeSky uses column light opacity, including the panel's own block.
++        for (int y = panel.getY(); y < level.getMaxBuildHeight(); y++) {
++            cell.setY(y);
++            BlockState state = chunk.getBlockState(cell);
++            if (state.getLightBlock(level, cell) > 0 || (y > panel.getY() && state.isSolidRender(level, cell))) {
++                return false;
++            }
++        }
++        return true;
+     }
+ 
+     public final ContainerData data = new ContainerData() {
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,32 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new NearestReachablePlayerGoal(this));
++    }
++
++    private static final class NearestReachablePlayerGoal extends NearestAttackableTargetGoal<Player> {
++        NearestReachablePlayerGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            // The modern goal also has a sight filter for initial target acquisition.
++            targetConditions.ignoreLineOfSight();
++        }
++
++        @Override
++        protected void findTarget() {
++            target = mob.level().getNearestPlayer(mob.getX(), mob.getEyeY(), mob.getZ(), -1.0D, this::canSelect);
++        }
++
++        private boolean canSelect(Entity candidate) {
++            if (!(candidate instanceof Player player) || !targetConditions.test(mob, player)
++                || !mob.isWithinRestriction(player.blockPosition())) return false;
++            var path = mob.getNavigation().createPath(player, 0);
++            var end = path == null ? null : path.getEndNode();
++            if (end == null) return false;
++            // Legacy onlyNearby accepts a path ending within 1.5 blocks horizontally.
++            double dx = end.x - player.getBlockX();
++            double dz = end.z - player.getBlockZ();
++            return dx * dx + dz * dz <= 2.25D;
++        }
+     }
+ 
+     @Override
+@@ -120,7 +145,7 @@
+         super.playerTouch(player);
+     }
+ 
+-    /** Captures only the boss's active player target and preserves the legacy 20-tick recovery delay. */
++    /** Captures the tracked nearby player after the legacy 20-tick recovery delay. */
+     public boolean tryCaptureTarget(Player player) {
+         // EntitySkeletonBoss:114-120: AI enabled, no passenger, timers at zero, the tracked player, deathTicks == 0.
+         if (level().isClientSide || isNoAi() || isDeadOrDying() || bossDeathTicks() != 0 || isVehicle()
+@@ -155,7 +180,10 @@
+         // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+         Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
+         if (nearest != null && nearest != captureTarget) {
+-            if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
++            if (distanceToSqr(nearest) < 400.0D) {
++                getNavigation().createPath(nearest, 0);
++                captureTarget = nearest;
++            }
+         } else {
+             captureTarget = null;
+         }

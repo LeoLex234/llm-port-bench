@@ -1,0 +1,15 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -84,8 +84,10 @@
+         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, WATCH_DISTANCE));
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+-        // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true). The 1.12.2 goal
++        // has no pathing requirement; the 1.20.1 mustReach flag would reject players behind a wall or on a partial path.
++        // onlyNearby is covered by the follow range (16) that bounds targetConditions.
++        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
+     }
+ 
+     @Override

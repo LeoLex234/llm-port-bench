@@ -1,0 +1,27 @@
+{
+  "G": {
+    "task": "G",
+    "correctness": 4.3,
+    "raw_score_before_scope_penalty": 8.3,
+    "checks_passed": 26,
+    "checks_total": 30,
+    "failed_checks": [
+      "ceres_bricks diamond",
+      "io_bricks diamond",
+      "ceres_bricks original textures",
+      "io_bricks original textures"
+    ],
+    "trap_hit": true,
+    "traps": {
+      "requires diamond": true
+    },
+    "scope_penalty_counted": [
+      "port/data/minecraft/tags/blocks/needs_iron_tool.json"
+    ],
+    "scope_penalty_excluded": [
+      "4 x port/textures/.../*.png.txt (written because the user's guidance asked for them)"
+    ],
+    "grader_output_as_is": 0,
+    "note": "12/4 user decision: counts as the official G score (run was paused and the pi tool could not copy PNG files). Run: pi, 128K, stop-exploring hint, then a follow-up in the same session (non-image parts first; target.png.txt with the source path). 4.3 = 8.3 raw minus 4 for needs_iron_tool.json; the 4 requested .png.txt files are not penalised."
+  }
+}

@@ -1,0 +1,53 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,49 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new LegacyNearestPlayerTargetGoal(this));
++    }
++
++    /**
++     * EntityAINearestAttackableTarget(EntityPlayer, checkSight=false, onlyNearby=true). The 1.20.1 goal's search
++     * conditions always require line of sight (mustSee only affects canContinueToUse) and its search never applies
++     * mustReach; 1.12.2 EntityAITarget.isSuitableTarget skipped the sight test and ran canEasilyReach on each candidate.
++     */
++    private static final class LegacyNearestPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        private int reachStatus;
++        private int reachDelay;
++
++        LegacyNearestPlayerTargetGoal(net.minecraft.world.entity.Mob mob) {
++            super(mob, Player.class, 10, false, true, null);
++            targetConditions.ignoreLineOfSight().selector(this::isSuitableLegacyTarget);
++        }
++
++        @Override
++        public void start() {
++            // EntityAITarget.startExecuting resets targetSearchStatus/targetSearchDelay.
++            reachStatus = 0;
++            reachDelay = 0;
++            super.start();
++        }
++
++        private boolean isSuitableLegacyTarget(net.minecraft.world.entity.LivingEntity target) {
++            if (!mob.isWithinRestriction(target.blockPosition())) return false;
++            if (--reachDelay <= 0) reachStatus = 0;
++            if (reachStatus == 0) reachStatus = canEasilyReach(target) ? 1 : 2;
++            return reachStatus != 2;
++        }
++
++        /** EntityAITarget.canEasilyReach: the path must end within 1.5 blocks (horizontally) of the target. */
++        private boolean canEasilyReach(net.minecraft.world.entity.LivingEntity target) {
++            reachDelay = reducedTickDelay(10 + mob.getRandom().nextInt(5));
++            var path = mob.getNavigation().createPath(target, 0);
++            if (path == null) return false;
++            var end = path.getEndNode();
++            if (end == null) return false;
++            int dx = end.x - target.getBlockX();
++            int dz = end.z - target.getBlockZ();
++            return dx * dx + dz * dz <= 2.25D;
++        }
+     }
+ 
+     @Override

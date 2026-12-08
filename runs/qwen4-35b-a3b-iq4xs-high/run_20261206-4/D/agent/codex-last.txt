@@ -1,0 +1,14 @@
+完成。總結如下：
+
+**問題根因**
+- 移植版 `LaunchControllerBlockEntity.java` 用 `FACING.getCounterClockWise()`（= 1.12.2 `rotateYCCW()`）決定能量輸入面，但原版用的是 `rotateY()`。
+- 證據：`original_TileEntityLaunchController.java:405-406` 的 `getElectricInputDirection()` 回傳 `byIndex().func_176746_e()`，且 `:399-401` 的 `byIndex()` 就是方塊 `FACING`；依題目對照，`rotateY()` == `getClockWise()`。方向算錯導致輸入面永不開放能量 capability，電纜接在 machine input 面也充不進去。
+
+**修改內容**（僅 `LaunchControllerBlockEntity.java`，各一行）
+- `LaunchControllerBlockEntity.java:64`：constructor 裡 `EnergySideConfig` 的 INPUT 面改為 `getClockWise()`。
+- `LaunchControllerBlockEntity.java:244`：`getCapability` 的方向判斷同樣改為 `getClockWise()`。
+
+**ANSWER.md**
+- 已寫入 `ANSWER.md`，含原因、原版行號依據、修改說明與不確定處（`GCEnergyBlockEntity`/`EnergySideConfig` 不在本資料夾，僅依範例檔假設語意；未編譯驗證，方向結論以原版程式碼為準）。
+
+原版檔案未更動，也未執行 gradle/java 或任何編譯測試。

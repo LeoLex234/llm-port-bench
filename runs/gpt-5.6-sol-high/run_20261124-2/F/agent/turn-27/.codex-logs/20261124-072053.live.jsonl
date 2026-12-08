@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20ab6-5dcb-7f43-a918-54be7570acf1"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"list_dir\",\"arguments\":{\"path\":\"\"}},{\"name\":\"list_dir\",\"arguments\":{\"path\":\"original\"}},{\"name\":\"list_dir\",\"arguments\":{\"path\":\"example\"}},{\"name\":\"read_file\",\"arguments\":{\"path\":\"gradle.log\",\"offset\":0,\"limit\":400}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":13560,"cached_input_tokens":13440,"cache_write_input_tokens":0,"output_tokens":90,"reasoning_output_tokens":18}}

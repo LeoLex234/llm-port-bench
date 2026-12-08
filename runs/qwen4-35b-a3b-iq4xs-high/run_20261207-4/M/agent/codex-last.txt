@@ -1,0 +1,16 @@
+完成。只改了一個方法，並寫好 `ANSWER.md`。
+
+**根本原因**
+- `src/mcsim/LevelLightView.java:21` 的 `isSkyVisible()` 註解寫的是「頭頂沒有會吸光的方塊」，實作卻回傳 `engine.getSkyLevel(pos) >= MAX_LIGHT`，也就是去讀一份**延遲更新**的天空光快取。
+- 放擋板時 `World.setBlock()` → `LightEngine.onBlockChanged()`（`src/mcsim/LightEngine.java:76`）只把 `SKY_COLUMN` 工作排進佇列；真正重算的 `relightColumn()` 只在 `World.tick()` 結尾（`src/mcsim/World.java:119`，每 tick 256 個工作預算）或 `settleLighting()` 才跑。
+- 因此 `SolarPanel.countClearCells()`（`src/mcsim/SolarPanel.java:29`）在同一 tick 內讀到舊值 → 9 格。對不對取決於「問的當下快取有沒有被刷新」，而那取決於佇列長度與 tick 邊界（伺服器忙不忙、前面壓了多少方塊變更），所以才會有時對、有時錯。`src/` 內沒有未 seeding 的隨機源，這不是隨機 bug 而是讀未刷新快取。
+
+**修法**
+- `LevelLightView.isSkyVisible()` 改成用同步的方塊資料回答：`pos.y() >= chunks.heightAt(pos.x(), pos.z())`（`chunks` 這個欄位本来就在、但修改前从未被使用），並保留 `y >= HEIGHT → true`、`y < 0 → false`、chunk 未載入 → true 的原有邊界行為。
+- 語意等價：`relightColumn()` 的规则使 `skyLight == 15`  iff 该栏上方没有 `absorbsLight()` 的方块，正是 `HeightMap.getHeight()` 的定义；结算后两者答案相同，差别只在放下挡板的当下。
+- 没有动光照引擎的队列与预算，`pending()`、`runUpdates()` 回传值、`WorldStats.describe()` 的 `lightQueue=` 全部不变；`getSkyLight()`／`brightness()`／`DaylightSensor` 仍走原本的延迟路径。也检查了 `GrassSystem`、`MobSpawner`、`WorldStats.skyExposure` 这几个 `canSeeSky` 调用点，结算后行为不变。
+
+**未動但記錄在 `ANSWER.md` 的疑點**
+- 日誌中小麥多長一階、火把拿掉後怪物生成延遲，我判斷不是 bug，沒動。
+- 另一種修法（在 `onBlockChanged` 同步 `relightColumn`）我刻意避開，因為會改變 `pending()`／每 tick 處理量的可觀察行為。
+- 依規則沒有編譯或跑測試，正確性需要評分腳本確認。

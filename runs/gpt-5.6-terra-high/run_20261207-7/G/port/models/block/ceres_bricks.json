@@ -1,0 +1,8 @@
+{
+  "parent": "galaxyspace:block/dungeon_bricks",
+  "render_type": "cutout_mipped",
+  "textures": {
+    "side": "galaxyspace:blocks/solarsystem/ceres/ceres_bricks",
+    "overlay": "galaxyspace:blocks/solarsystem/ceres/ceres_bricks_layer"
+  }
+}

@@ -1,0 +1,36 @@
+*** Begin Patch
+*** Update File: port/PlanetClock.java
+@@
+-    /** Step B whitelist: only the Moon until the small verification passes (W1 design section 5). */
+-    private static final Map<ResourceKey<Level>, Long> DAY_LENGTHS = Map.of(GCDimensions.MOON, 192000L);
++    /** Step C whitelist: Moon, Mars, Venus and the Asteroids. Day lengths from the original providers:
++     *  WorldProviderMoon.getDayLength 192000 (original 45-47), WorldProviderMars 24660 (original 46-48),
++     *  WorldProviderVenus 720000 (original 80-82), WorldProviderAsteroids 0 (original 56-58, constant angle). */
++    private static final Map<ResourceKey<Level>, Long> DAY_LENGTHS = Map.of(
++        GCDimensions.MOON, 192000L,
++        GCDimensions.MARS, 24660L,
++        GCDimensions.VENUS, 720000L,
++        GCDimensions.ASTEROIDS, 0L);
+@@
+     /** Body of the Level.getTimeOfDay override added by the W1 mixin. */
+     public static float timeOfDay(Level level, float partialTick) {
+-        long length = dayLength(level.dimension());
+-        if (length <= 0L) return level.dimensionType().timeOfDay(level.dayTime());
+-        return celestialAngle(planetTime(level), partialTick, length);
++        ResourceKey<Level> dimension = level.dimension();
++        if (governs(dimension)) {
++            long length = dayLength(dimension);
++            // WorldProviderAsteroids.func_76563_a (original 70-72): constant noon angle, no day cycle.
++            if (length <= 0L) return 0.25F;
++            return celestialAngle(planetTime(level), partialTick, length);
++        }
++        return level.dimensionType().timeOfDay(level.dayTime());
+     }
++
++    /** Module-side daytime query. WorldProviderAsteroids.isDaytime (original 60-62) is always true;
++     *  every other body keeps Level.isDay(), which the mixin drives from the planet angle. */
++    public static boolean isDaytime(Level level) {
++        if (governs(level.dimension()) && dayLength(level.dimension()) <= 0L) return true;
++        return level.isDay();
++    }
+*** End Patch

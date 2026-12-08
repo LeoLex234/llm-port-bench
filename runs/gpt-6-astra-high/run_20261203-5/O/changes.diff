@@ -1,0 +1,54 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,7 +276,7 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
++                valid = hasLegacySkyAccess(worldPosition.offset(x, 2, z));
+                 for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+                     BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+                     if (level.getBlockState(cell).canOcclude()) valid = false;
+@@ -289,6 +289,22 @@
+             if (valid) strength++;
+         }
+         return strength;
++    }
++
++    /** TileEntitySolar:119 uses the synchronous 1.12.2 canBlockSeeSky column check. */
++    private boolean hasLegacySkyAccess(BlockPos panel) {
++        if (!level.hasChunkAt(panel)) return false;
++        int seaLevel = level.getSeaLevel();
++        // Above sea level, the old height map included the queried cell. Below sea level,
++        // canBlockSeeSky checked only cells above it and allowed liquids below sea level.
++        int startY = panel.getY() >= seaLevel ? panel.getY() : panel.getY() + 1;
++        for (int y = startY; y < level.getMaxBuildHeight(); y++) {
++            BlockPos cell = new BlockPos(panel.getX(), y, panel.getZ());
++            BlockState state = level.getBlockState(cell);
++            if (state.getLightBlock(level, cell) > 0 && (y >= seaLevel || !state.liquid())) return false;
++        }
++        // Do not consult propagated sky brightness: block edits can precede lighting updates.
++        return true;
+     }
+ 
+     public final ContainerData data = new ContainerData() {
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,16 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new SkeletonPlayerTargetGoal(this));
++    }
++
++    private static final class SkeletonPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        private SkeletonPlayerTargetGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            // In 1.20.1 the acquisition predicate has its own sight check, independent of mustSee.
++            // EntitySkeletonBoss:62 disables sight checks when acquiring as well as retaining a target.
++            targetConditions.ignoreLineOfSight();
++        }
+     }
+ 
+     @Override

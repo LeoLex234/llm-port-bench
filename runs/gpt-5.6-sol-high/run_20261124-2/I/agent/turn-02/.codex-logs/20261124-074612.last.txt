@@ -1,0 +1,1 @@
+{"operations":[{"name":"read_file","arguments":{"path":"port/RocketTravel.java"}},{"name":"read_file","arguments":{"path":"port/LanderKind.java"}},{"name":"read_file","arguments":{"path":"port/M3bPlanetLanderGameTests.java"}},{"name":"list_dir","arguments":{"path":""}}],"done":false}

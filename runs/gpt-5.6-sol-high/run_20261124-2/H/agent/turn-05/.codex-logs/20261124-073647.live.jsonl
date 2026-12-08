@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20ac4-ed33-72b0-9596-42f9ea9df071"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"list_dir\",\"arguments\":{\"path\":\"\"}},{\"name\":\"list_dir\",\"arguments\":{\"path\":\"original\"}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":13555,"cached_input_tokens":10496,"cache_write_input_tokens":0,"output_tokens":59,"reasoning_output_tokens":21}}

@@ -1,0 +1,32 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,10 +276,14 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
++                // TileEntitySolar:119 canSeeSky is the synchronous chunk height map in 1.12.2. 1.20.1's canSeeSky reads the
++                // asynchronously updated sky-light layer, which lags behind block changes (notably under server load), so
++                // the column is scanned directly instead: any light-blocking or occluding block above the panel shades the cell.
++                if (!level.hasChunkAt(worldPosition.offset(x, 2, z))) valid = false;
+                 for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+                     BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+-                    if (level.getBlockState(cell).canOcclude()) valid = false;
++                    BlockState above = level.getBlockState(cell);
++                    if (above.canOcclude() || above.getLightBlock(level, cell) > 0) valid = false;
+                 }
+             } else for (int d = 0; d < 100; d++) {
+                 BlockPos cell = worldPosition.offset(x + (int)(d * sin), 3 + (int)(d * cos), z);
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -153,7 +153,9 @@
+         // EntitySkeletonBoss:171-179: the nearest AI-targetable player (1.12.2 CAN_AI_TARGET skips creative and spectators,
+         // which is "true" in 1.20.1) only becomes the grab candidate. The attack target comes from the goal selector alone.
+         // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+-        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
++        // World.getClosestPlayer(..., spectator=false) filters with NOT_SPECTATING only, so creative players count;
++        // 1.20.1's boolean (filterCreative) must therefore be false here.
++        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, false);
+         if (nearest != null && nearest != captureTarget) {
+             if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
+         } else {

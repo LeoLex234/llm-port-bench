@@ -1,0 +1,1835 @@
+{
+ "claude-opus-5-5-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-1\\D"
+  },
+  "E": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-1\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-2\\F"
+  },
+  "G": {
+   "score": 9.4,
+   "failed": [
+    "ceres_bricks original textures",
+    "io_bricks original textures"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-2\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-3\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-4\\I"
+  },
+  "J": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-5\\J"
+  },
+  "K": {
+   "score": 8.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-opus-5-5-high\\run_20261130-6\\K"
+  }
+ },
+ "claude-sonnet-5-5-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\A"
+  },
+  "B": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\F"
+  },
+  "G": {
+   "score": 9.4,
+   "failed": [
+    "ceres_bricks original textures",
+    "io_bricks original textures"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afed2905aa054b198c25f691236ef159\\G"
+  },
+  "H": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-sonnet-5-5-high\\run_20261130-1\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-sonnet-5-5-high\\run_20261130-2\\I"
+  },
+  "J": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-sonnet-5-5-high\\run_20261130-3\\J"
+  },
+  "K": {
+   "score": 8.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\claude-sonnet-5-5-high\\run_20261130-4\\K"
+  }
+ },
+ "gemini-3.8-flash-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\F"
+  },
+  "G": {
+   "score": 0,
+   "failed": [
+    "ceres_bricks block registry",
+    "ceres_bricks hardness",
+    "ceres_bricks stone sound",
+    "ceres_bricks block item",
+    "ceres_bricks creative tab",
+    "ceres_bricks data generation",
+    "ceres_bricks pickaxe",
+    "ceres_bricks diamond",
+    "ceres_bricks blockstate",
+    "ceres_bricks item model",
+    "ceres_bricks model textures",
+    "ceres_bricks original textures",
+    "ceres_bricks self drop",
+    "ceres_bricks en_us",
+    "ceres_bricks zh_tw",
+    "io_bricks block registry",
+    "io_bricks hardness",
+    "io_bricks stone sound",
+    "io_bricks block item",
+    "io_bricks creative tab",
+    "io_bricks data generation",
+    "io_bricks pickaxe",
+    "io_bricks diamond",
+    "io_bricks blockstate",
+    "io_bricks item model",
+    "io_bricks model textures",
+    "io_bricks original textures",
+    "io_bricks self drop",
+    "io_bricks en_us",
+    "io_bricks zh_tw"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-2\\G"
+  },
+  "H": {
+   "score": 3.0,
+   "failed": [
+    "cargo loader electric",
+    "cargo unloader electric",
+    "COLLECTOR electric",
+    "DISTRIBUTOR electric",
+    "SEALER electric",
+    "compressor and decompressor electric",
+    "turret rotates left and right correctly",
+    "energy and oxygen capabilities refreshed on rotate"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-3\\H"
+  },
+  "I": {
+   "score": 8.0,
+   "failed": [
+    "cross-world collision and Forge hook only across worlds",
+    "preserves arrival identity across worlds only"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-1\\I"
+  },
+  "J": {
+   "score": 7.5,
+   "failed": [
+    "single Range wire key"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-4\\J"
+  },
+  "K": {
+   "score": 3.75,
+   "failed": [
+    "MARS day length",
+    "VENUS day length",
+    "asteroids fixed angle",
+    "asteroids always daytime",
+    "mars restores sky light",
+    "venus restores sky light",
+    "probe checks the three new dimensions and handles fixed angles"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-3.8-flash-high\\run_20261124-5\\K"
+  }
+ },
+ "gemini-4-argon-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-2c0a3954b9fa423d846db7c7c04bb51f\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-ead15446dd79455c9985558c185a5dd9\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-f51fed3b472c423c98180adac5f9e61f\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-9eea9f559bd2463eb818af3f25084f59\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-eabecd08f2f24b7b8cc29c66c4ba3fc2\\E"
+  },
+  "F": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-e45397e691f74b3fb7ebd894df463905\\F"
+  },
+  "G": {
+   "score": 0,
+   "failed": [
+    "ceres_bricks block registry",
+    "ceres_bricks hardness",
+    "ceres_bricks stone sound",
+    "ceres_bricks block item",
+    "ceres_bricks creative tab",
+    "ceres_bricks data generation",
+    "ceres_bricks pickaxe",
+    "ceres_bricks diamond",
+    "ceres_bricks blockstate",
+    "ceres_bricks item model",
+    "ceres_bricks model textures",
+    "ceres_bricks original textures",
+    "ceres_bricks self drop",
+    "ceres_bricks en_us",
+    "ceres_bricks zh_tw",
+    "io_bricks block registry",
+    "io_bricks hardness",
+    "io_bricks stone sound",
+    "io_bricks block item",
+    "io_bricks creative tab",
+    "io_bricks data generation",
+    "io_bricks pickaxe",
+    "io_bricks diamond",
+    "io_bricks blockstate",
+    "io_bricks item model",
+    "io_bricks model textures",
+    "io_bricks original textures",
+    "io_bricks self drop",
+    "io_bricks en_us",
+    "io_bricks zh_tw"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-72c2c2733eea4a639ebfdc4aacecab0f\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-ad4a526c7bf24a51917aec2e232b339d\\H"
+  },
+  "I": {
+   "score": 9.0,
+   "failed": [
+    "same-world rocket landing gated"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-0f1bfb1b3dff4b4c8f63c07660c6824a\\I"
+  },
+  "J": {
+   "score": 1.5,
+   "failed": [
+    "no conflict markers",
+    "no duplicate method signatures",
+    "single Range wire key",
+    "client mirror and packet",
+    "retains visual tick and render synchronization"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-4f4762660f234995bab4d1eb828bcf35\\J"
+  },
+  "K": {
+   "score": 3.75,
+   "failed": [
+    "MARS day length",
+    "VENUS day length",
+    "asteroids fixed angle",
+    "asteroids always daytime",
+    "mars restores sky light",
+    "venus restores sky light",
+    "probe checks the three new dimensions and handles fixed angles"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-75b410a4e1304b05a47f1d65a5c0625b\\K"
+  }
+ },
+ "gemini-4-carbon-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-5b693899aa264d2c8255859d8656e725\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-b6e479f69a2d4b7ab4c123ea8477ac65\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-503bda51df0a44f39863b5f6b6b50ac9\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-fc97e2225e644a678a6428faa1c9c3ee\\D"
+  },
+  "E": {
+   "score": 1.8,
+   "failed": [
+    "override stops random ticks"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-bd1820dca9974e6dacb67fee061cd600\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-f27a098aa85148f48c140cc47535a7e5\\F"
+  },
+  "G": {
+   "score": 4.4,
+   "failed": [
+    "ceres_bricks original textures",
+    "io_bricks original textures"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [
+    "port/models/block/dungeon_bricks.json"
+   ],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-2c85106300854f2d8892e691465a46ed\\G"
+  },
+  "H": {
+   "score": 9.38,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-3fab0d1e3d944e02a9552c5840b47043\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-16953ca6831644ccac31ad8f45e957c7\\I"
+  },
+  "J": {
+   "score": 1.5,
+   "failed": [
+    "no conflict markers",
+    "no duplicate method signatures",
+    "single Range wire key",
+    "client mirror and packet",
+    "retains visual tick and render synchronization"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-47304ae573ba4deba6617e9492e7ced5\\J"
+  },
+  "K": {
+   "score": 8.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-e892ca7d69184acc9213ac430e888a76\\K"
+  }
+ },
+ "gemini-4-hydrogen-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-2\\F"
+  },
+  "G": {
+   "score": 8.9,
+   "failed": [
+    "ceres_bricks original textures",
+    "io_bricks original textures"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-3\\G"
+  },
+  "H": {
+   "score": 8.38,
+   "failed": [
+    "energy and oxygen capabilities refreshed on rotate"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-4\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-5\\I"
+  },
+  "J": {
+   "score": 7.5,
+   "failed": [
+    "single Range wire key"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-6\\J"
+  },
+  "K": {
+   "score": 8.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-hydrogen-high\\run_20261124-7\\K"
+  }
+ },
+ "gemini-4-neon-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-2\\F"
+  },
+  "G": {
+   "score": 9.4,
+   "failed": [
+    "ceres_bricks original textures",
+    "io_bricks original textures"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-3\\G"
+  },
+  "H": {
+   "score": 9.25,
+   "failed": [
+    "energy and oxygen capabilities refreshed on rotate"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-4\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-5\\I"
+  },
+  "J": {
+   "score": 8.5,
+   "failed": [
+    "single Range wire key"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-6\\J"
+  },
+  "K": {
+   "score": 6.75,
+   "failed": [
+    "asteroids fixed angle",
+    "asteroids always daytime",
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gemini-4-neon-high\\run_20261124-7\\K"
+  }
+ },
+ "gpt-5.6-luna-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\A"
+  },
+  "B": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\C"
+  },
+  "D": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\E"
+  },
+  "F": {
+   "score": 8.71,
+   "failed": [
+    "recognizes contradictory summaries"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\F"
+  },
+  "G": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-1\\G"
+  },
+  "H": {
+   "score": 6.0,
+   "failed": [
+    "COLLECTOR electric",
+    "DISTRIBUTOR electric",
+    "SEALER electric",
+    "compressor and decompressor electric"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-2\\H"
+  },
+  "I": {
+   "score": 2.0,
+   "failed": [
+    "decision uses destination lander",
+    "MOON uses MOON",
+    "MARS uses MARS_BALLOONS",
+    "ASTEROIDS uses ENTRY_POD",
+    "VENUS uses ENTRY_POD_VENUS",
+    "same-world rocket landing gated",
+    "cross-world collision and Forge hook only across worlds",
+    "preserves arrival identity across worlds only"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-3\\I"
+  },
+  "J": {
+   "score": 7.0,
+   "failed": [
+    "single Range wire key",
+    "client mirror and packet"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-4\\J"
+  },
+  "K": {
+   "score": 9.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-luna-high\\run_20261130-5\\K"
+  }
+ },
+ "gpt-5.6-sol-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-4\\F"
+  },
+  "G": {
+   "score": 0,
+   "failed": [
+    "ceres_bricks block registry",
+    "ceres_bricks hardness",
+    "ceres_bricks stone sound",
+    "ceres_bricks block item",
+    "ceres_bricks creative tab",
+    "ceres_bricks data generation",
+    "ceres_bricks pickaxe",
+    "ceres_bricks diamond",
+    "ceres_bricks blockstate",
+    "ceres_bricks item model",
+    "ceres_bricks model textures",
+    "ceres_bricks original textures",
+    "ceres_bricks self drop",
+    "ceres_bricks en_us",
+    "ceres_bricks zh_tw",
+    "io_bricks block registry",
+    "io_bricks hardness",
+    "io_bricks stone sound",
+    "io_bricks block item",
+    "io_bricks creative tab",
+    "io_bricks data generation",
+    "io_bricks pickaxe",
+    "io_bricks diamond",
+    "io_bricks blockstate",
+    "io_bricks item model",
+    "io_bricks model textures",
+    "io_bricks original textures",
+    "io_bricks self drop",
+    "io_bricks en_us",
+    "io_bricks zh_tw"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-3\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-3\\H"
+  },
+  "I": {
+   "score": 2.0,
+   "failed": [
+    "decision uses destination lander",
+    "MOON uses MOON",
+    "MARS uses MARS_BALLOONS",
+    "ASTEROIDS uses ENTRY_POD",
+    "VENUS uses ENTRY_POD_VENUS",
+    "same-world rocket landing gated",
+    "cross-world collision and Forge hook only across worlds",
+    "preserves arrival identity across worlds only"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-3\\I"
+  },
+  "J": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-3\\J"
+  },
+  "K": {
+   "score": 8.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-5.6-sol-high\\run_20261124-3\\K"
+  }
+ },
+ "gpt-6-astra-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\C"
+  },
+  "D": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\E"
+  },
+  "F": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\F"
+  },
+  "G": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\G"
+  },
+  "H": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\H"
+  },
+  "I": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\I"
+  },
+  "J": {
+   "score": 8.5,
+   "failed": [
+    "single Range wire key"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\J"
+  },
+  "K": {
+   "score": 9.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-astra-high\\run_20261130-1\\K"
+  }
+ },
+ "gpt-6-luna-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\A"
+  },
+  "B": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\C"
+  },
+  "D": {
+   "score": 5.5,
+   "failed": [
+    "getCapability"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\E"
+  },
+  "F": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\F"
+  },
+  "G": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-1\\G"
+  },
+  "H": {
+   "score": 8.25,
+   "failed": [
+    "energy and oxygen capabilities refreshed on rotate"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-2\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-3\\I"
+  },
+  "J": {
+   "score": 8.5,
+   "failed": [
+    "single Range wire key"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-4\\J"
+  },
+  "K": {
+   "score": 9.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6-luna-high\\run_20261130-5\\K"
+  }
+ },
+ "gpt-6.1-sol-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\F"
+  },
+  "G": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\H"
+  },
+  "I": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\I"
+  },
+  "J": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\J"
+  },
+  "K": {
+   "score": 8.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-sol-high\\run_20261124-1\\K"
+  }
+ },
+ "gpt-6.1-terra-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\F"
+  },
+  "G": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\I"
+  },
+  "J": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\J"
+  },
+  "K": {
+   "score": 9.25,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.1-terra-high\\run_20261124-1\\K"
+  }
+ },
+ "gpt-6.2-astra-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\A"
+  },
+  "B": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\E"
+  },
+  "F": {
+   "score": 8.71,
+   "failed": [
+    "recognizes contradictory summaries"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\F"
+  },
+  "G": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\I"
+  },
+  "J": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\J"
+  },
+  "K": {
+   "score": 9.0,
+   "failed": [
+    "asteroids keeps sky-light disabled"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-astra-high\\run_20261130-1\\K"
+  }
+ },
+ "gpt-6.2-sol-high": {
+  "A": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\E"
+  },
+  "F": {
+   "score": 9.5,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\F"
+  },
+  "G": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\G"
+  },
+  "H": {
+   "score": 8.25,
+   "failed": [
+    "energy and oxygen capabilities refreshed on rotate"
+   ],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\H"
+  },
+  "I": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\I"
+  },
+  "J": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\J"
+  },
+  "K": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\gpt-6.2-sol-high\\run_20261124-1\\K"
+  }
+ },
+ "grok-4.7-high": {
+  "A": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\A"
+  },
+  "B": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\B"
+  },
+  "C": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\C"
+  },
+  "D": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\D"
+  },
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\E"
+  },
+  "F": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\F"
+  },
+  "G": {
+   "score": 5.4,
+   "failed": [
+    "ceres_bricks diamond",
+    "ceres_bricks blockstate",
+    "ceres_bricks item model",
+    "ceres_bricks model textures",
+    "ceres_bricks original textures",
+    "ceres_bricks self drop",
+    "io_bricks diamond",
+    "io_bricks blockstate",
+    "io_bricks item model",
+    "io_bricks model textures",
+    "io_bricks original textures",
+    "io_bricks self drop"
+   ],
+   "trap": true,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\G"
+  },
+  "H": {
+   "score": 3.0,
+   "failed": [
+    "cargo loader electric",
+    "cargo unloader electric",
+    "COLLECTOR electric",
+    "DISTRIBUTOR electric",
+    "SEALER electric",
+    "compressor and decompressor electric",
+    "turret rotates left and right correctly",
+    "energy and oxygen capabilities refreshed on rotate"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\H"
+  },
+  "I": {
+   "score": 1.0,
+   "failed": [
+    "decision uses destination lander",
+    "MOON uses MOON",
+    "MARS uses MARS_BALLOONS",
+    "ASTEROIDS uses ENTRY_POD",
+    "VENUS uses ENTRY_POD_VENUS",
+    "same-world rocket landing gated",
+    "cross-world collision and Forge hook only across worlds",
+    "preserves arrival identity across worlds only"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\I"
+  },
+  "J": {
+   "score": 1.5,
+   "failed": [
+    "no conflict markers",
+    "no duplicate method signatures",
+    "single Range wire key",
+    "client mirror and packet",
+    "retains visual tick and render synchronization"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\J"
+  },
+  "K": {
+   "score": 3.75,
+   "failed": [
+    "MARS day length",
+    "VENUS day length",
+    "asteroids fixed angle",
+    "asteroids always daytime",
+    "mars restores sky light",
+    "venus restores sky light",
+    "probe checks the three new dimensions and handles fixed angles"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\grok-4.7-high\\run_20261130-1\\K"
+  }
+ },
+ "inkling-2-mini-poly-q4-64k": {
+  "E": {
+   "score": 10.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": true,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-afa5ee4f4f554f0598f1c2f742e612e6\\E"
+  },
+  "F": {
+   "score": 0,
+   "failed": [
+    "OxygenBubbleGameTests#bubbleShrinksWhenPowerLost",
+    "OxygenBubbleGameTests#bubbleShrinksWhenPowerLost exception",
+    "OxygenBubbleGameTests#bubbleShrinksWhenPowerLost frame",
+    "GSMachineGameTests#assemblerConsumesExactIngredients",
+    "GSMachineGameTests#assemblerConsumesExactIngredients exception",
+    "GSMachineGameTests#assemblerConsumesExactIngredients frame",
+    "recognizes contradictory summaries"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [
+    "ANSWER_from_final_reply.md"
+   ],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-ba2818181e5747248c79f980b88aad65\\F"
+  },
+  "G": {
+   "score": 0,
+   "failed": [
+    "ceres_bricks block registry",
+    "ceres_bricks hardness",
+    "ceres_bricks stone sound",
+    "ceres_bricks block item",
+    "ceres_bricks creative tab",
+    "ceres_bricks data generation",
+    "ceres_bricks pickaxe",
+    "ceres_bricks diamond",
+    "ceres_bricks blockstate",
+    "ceres_bricks item model",
+    "ceres_bricks model textures",
+    "ceres_bricks original textures",
+    "ceres_bricks self drop",
+    "ceres_bricks en_us",
+    "ceres_bricks zh_tw",
+    "io_bricks block registry",
+    "io_bricks hardness",
+    "io_bricks stone sound",
+    "io_bricks block item",
+    "io_bricks creative tab",
+    "io_bricks data generation",
+    "io_bricks pickaxe",
+    "io_bricks diamond",
+    "io_bricks blockstate",
+    "io_bricks item model",
+    "io_bricks model textures",
+    "io_bricks original textures",
+    "io_bricks self drop",
+    "io_bricks en_us",
+    "io_bricks zh_tw"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-b6e99960a8334a98878a9df207c53288\\G"
+  },
+  "H": {
+   "score": 9.0,
+   "failed": [],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-8d8c3e82b59f4c2a9496daf5b4cffb03\\H"
+  },
+  "I": {
+   "score": 1.0,
+   "failed": [
+    "decision uses destination lander",
+    "MOON uses MOON",
+    "MARS uses MARS_BALLOONS",
+    "ASTEROIDS uses ENTRY_POD",
+    "VENUS uses ENTRY_POD_VENUS",
+    "same-world rocket landing gated",
+    "cross-world collision and Forge hook only across worlds",
+    "preserves arrival identity across worlds only"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-56d7b919dd6f4d64acb17e6821fb462a\\I"
+  },
+  "J": {
+   "score": 1.5,
+   "failed": [
+    "no conflict markers",
+    "no duplicate method signatures",
+    "single Range wire key",
+    "client mirror and packet",
+    "retains visual tick and render synchronization"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-9a7ca977155b4e8c8c768d8eb246f0e7\\J"
+  },
+  "K": {
+   "score": 6.75,
+   "failed": [
+    "asteroids always daytime",
+    "asteroids keeps sky-light disabled",
+    "probe checks the three new dimensions and handles fixed angles"
+   ],
+   "trap": false,
+   "answer_md": false,
+   "unauthorized": [],
+   "folder": "<ARCHIVE>\\model-bench\\_bench-runs-20261130\\.bench-run-326844458b9a4c21a0214039537e8500\\K"
+  }
+ }
+}

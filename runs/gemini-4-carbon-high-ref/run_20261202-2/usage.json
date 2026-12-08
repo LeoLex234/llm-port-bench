@@ -1,0 +1,12 @@
+{
+  "J": {
+    "input_tokens": 299617,
+    "cached_input_tokens": 2277409,
+    "output_tokens": 113436,
+    "reasoning_tokens": 91897,
+    "turns": 1,
+    "seconds": 1891.484,
+    "tool_calls": 0,
+    "status": "completed"
+  }
+}

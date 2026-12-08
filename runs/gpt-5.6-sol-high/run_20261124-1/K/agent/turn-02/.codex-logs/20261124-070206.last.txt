@@ -1,0 +1,1 @@
+{"operations":[{"name":"list_dir","arguments":{"path":""}},{"name":"list_dir","arguments":{"path":"port"}}],"done":false}

@@ -1,0 +1,112 @@
+{
+  "A": {
+    "input_tokens": 96439,
+    "cached_input_tokens": 87168,
+    "output_tokens": 1087,
+    "reasoning_tokens": 21,
+    "turns": 1,
+    "seconds": 38.203,
+    "tool_calls": 6,
+    "status": "completed"
+  },
+  "B": {
+    "input_tokens": 186228,
+    "cached_input_tokens": 171264,
+    "output_tokens": 1433,
+    "reasoning_tokens": 0,
+    "turns": 1,
+    "seconds": 53.125,
+    "tool_calls": 9,
+    "status": "completed"
+  },
+  "C": {
+    "input_tokens": 178451,
+    "cached_input_tokens": 166784,
+    "output_tokens": 2316,
+    "reasoning_tokens": 67,
+    "turns": 1,
+    "seconds": 76.531,
+    "tool_calls": 5,
+    "status": "completed"
+  },
+  "D": {
+    "input_tokens": 153353,
+    "cached_input_tokens": 141952,
+    "output_tokens": 948,
+    "reasoning_tokens": 0,
+    "turns": 1,
+    "seconds": 40.329,
+    "tool_calls": 8,
+    "status": "completed"
+  },
+  "E": {
+    "input_tokens": 182625,
+    "cached_input_tokens": 169856,
+    "output_tokens": 1322,
+    "reasoning_tokens": 0,
+    "turns": 1,
+    "seconds": 48.906,
+    "tool_calls": 14,
+    "status": "completed"
+  },
+  "F": {
+    "input_tokens": 249674,
+    "cached_input_tokens": 227328,
+    "output_tokens": 1797,
+    "reasoning_tokens": 13,
+    "turns": 1,
+    "seconds": 59.922,
+    "tool_calls": 16,
+    "status": "completed"
+  },
+  "G": {
+    "input_tokens": 549044,
+    "cached_input_tokens": 524160,
+    "output_tokens": 4902,
+    "reasoning_tokens": 170,
+    "turns": 1,
+    "seconds": 163.422,
+    "tool_calls": 14,
+    "status": "completed"
+  },
+  "H": {
+    "input_tokens": 491875,
+    "cached_input_tokens": 461440,
+    "output_tokens": 6071,
+    "reasoning_tokens": 1823,
+    "turns": 1,
+    "seconds": 162.218,
+    "tool_calls": 24,
+    "status": "completed"
+  },
+  "I": {
+    "input_tokens": 339881,
+    "cached_input_tokens": 298624,
+    "output_tokens": 2989,
+    "reasoning_tokens": 472,
+    "turns": 1,
+    "seconds": 90.609,
+    "tool_calls": 17,
+    "status": "completed"
+  },
+  "J": {
+    "input_tokens": 361199,
+    "cached_input_tokens": 337152,
+    "output_tokens": 3932,
+    "reasoning_tokens": 332,
+    "turns": 1,
+    "seconds": 116.844,
+    "tool_calls": 16,
+    "status": "completed"
+  },
+  "K": {
+    "input_tokens": 568071,
+    "cached_input_tokens": 541696,
+    "output_tokens": 7745,
+    "reasoning_tokens": 1838,
+    "turns": 1,
+    "seconds": 201.906,
+    "tool_calls": 23,
+    "status": "completed"
+  }
+}

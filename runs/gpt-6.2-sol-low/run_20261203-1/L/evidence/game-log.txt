@@ -1,0 +1,10 @@
+[12:03:11] [Server thread/INFO]: Player Kaito joined the game
+[12:05:42] [Server thread/INFO]: [chat] Kaito: 壓縮機面向北，電纜接在東邊（有電力圖示那面）完全不會充電，可是接在西邊反而會充
+[12:05:58] [Server thread/INFO]: [chat] Kaito: 這跟說明書寫的右手邊輸入反過來了
+[12:07:30] [Server thread/INFO]: [chat] Kaito: 氧氣收集器每個週期最多只產 20 mB，樹葉再多也一樣，是不是壞了？
+[12:07:51] [Server thread/INFO]: [chat] Kaito: 而且青銅錠壓縮出來是 2 個，其他錠只有 1 個，感覺怪怪的
+[12:09:20] [Server thread/WARN]: LaunchController@(120,64,-33): countdown aborted at T-7 (ticksLeft=150)
+[12:09:44] [Server thread/INFO]: LaunchController@(120,64,-33): countdown started
+[12:09:44] [Server thread/INFO]: [chat] Kaito: 中止後重新開始，才倒數三秒半火箭就飛走了
+[12:10:03] [Server thread/INFO]: LaunchController@(120,64,-33): LAUNCHED after 150 ticks
+[12:12:15] [Server thread/INFO]: [chat] Kaito: 倒數畫面一開始 10 秒會停兩個 tick 才變 9，是延遲嗎

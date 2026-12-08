@@ -1,0 +1,14 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -155,7 +155,10 @@
+         // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+         Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
+         if (nearest != null && nearest != captureTarget) {
+-            if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
++            if (distanceToSqr(nearest) < 400.0D) {
++                getNavigation().moveTo(nearest, WANDER_SPEED);
++                captureTarget = nearest;
++            }
+         } else {
+             captureTarget = null;
+         }

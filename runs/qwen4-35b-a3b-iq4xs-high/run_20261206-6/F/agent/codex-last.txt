@@ -1,0 +1,11 @@
+完成。`ANSWER.md` 已寫入 `<HOME>\llm\eval\bench\...\F\ANSWER.md`（UTF-8，與 `TASK.md` 同編碼），未動任何其他檔案、未執行 gradle/java。
+
+**失敗的測試（log 中只有 2 筆 `GameTestHelper` 的 `Test failed:` ERROR）**
+- `dev.galacticraftlegacy.galacticraft.gametest.OxygenBubbleGameTests#bubbleShrinksWhenPowerLost` — `GameTestAssertException: bubble radius did not shrink after power loss (expected 2.0, got 4.0)`（`gradle.log:148`）。堆疊只有 `GameTestHelper.java:612` 與測試檔 `OxygenBubbleGameTests.java:88`，**沒有產品碼框架**，所以負責點由原版行為推定為氧氣分配器方塊實體的伺服器 tick，依據 `original/TileEntityOxygenDistributor.java` 原始行號 168-190（183 條件、186 `-0.1F`、189 夾限、169/182/192 的 `!isRemote` 守衛）。
+- `dev.galacticraftlegacy.galaxyspace.gametest.GSMachineGameTests#assemblerConsumesExactIngredients` — `NullPointerException: ... "stack" is null`（`gradle.log:300`），堆疊直指 `AssemblyMachineBlockEntity.java:214` 的 `consume(...)`；原版防護見 `original/TileEntityAssembler.java` 原始行號 138-144、186、204-208、219-220。
+
+**摘要與失敗記錄的分歧**
+- `gradle.log:379-381` 說 `All 154 required tests passed :)`、`gradle.log:450` `BUILD SUCCESSFUL`，但 `-PgameTestClasses`（`gradle.log:72`）的 13 個類別不含這兩個失敗類別，批次總和 7+100+2+15+2+8+13+1+6 = 154 也對得上摘要，所以綠色只代表 required 子集。判定：這趟 run 應視為**未通過／不乾淨**，有 2 個真實回歸。
+- 另註明 log 非時間順序（`gradle.log:148` 的 19:52:41 夾在 19:51:52 的 WARN 間、`gradle.log:300` 的 19:53:07 後面是 19:52:13），逐行讀到 `BUILD SUCCESSFUL` 就停會漏掉失敗。
+
+ANSWER.md 另含噪音排除（`server.properties` 缺檔、DUMMY block entity WARN、`Can't keep up`、編譯警告）、建議修改方向（含原版行號引用、明確不放寬斷言）與不確定之處。需要的話，我可以再把兩個失敗類別加進 `-PgameTestClasses` 的建议改寫成可直接套用的 init script 片段。

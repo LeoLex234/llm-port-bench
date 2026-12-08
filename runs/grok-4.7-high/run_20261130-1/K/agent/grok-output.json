@@ -1,0 +1,4 @@
+{"type":"error","message":"You’ve reached your free Grok Build usage limit for now. Get SuperGrok for much higher limits, or try again later: https://grok.com/supergrok?referrer=grok-build","cwd":"<HOME>\\llm\\eval\\bench\\.bench-run-8a8e631caede41aebfd3de9c5ee136dc\\K"}
+
+--- stderr ---
+Error: You’ve reached your free Grok Build usage limit for now. Get SuperGrok for much higher limits, or try again later: https://grok.com/supergrok?referrer=grok-build

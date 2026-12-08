@@ -1,0 +1,11 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/registry/GCEntities.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/registry/GCEntities.java
+@@ -92,7 +92,7 @@
+             .sized(0.72F, 2.34F).clientTrackingRange(8).build("evolved_witch"));
+     public static final RegistryObject<EntityType<SkeletonBossEntity>> SKELETON_BOSS = ENTITIES.register("skeleton_boss",
+         () -> EntityType.Builder.of(SkeletonBossEntity::new, MobCategory.MONSTER)
+-            .sized(1.8F, 4.2F).clientTrackingRange(10).build("skeleton_boss"));
++            .sized(1.5F, 4.0F).clientTrackingRange(10).build("skeleton_boss"));
+     public static final RegistryObject<EntityType<CreeperBossEntity>> CREEPER_BOSS = PLANETS_ENTITIES.register("creeper_boss",
+         () -> EntityType.Builder.of(CreeperBossEntity::new, MobCategory.MONSTER)
+             .sized(2.0F, 7.0F).clientTrackingRange(10).build("creeper_boss"));

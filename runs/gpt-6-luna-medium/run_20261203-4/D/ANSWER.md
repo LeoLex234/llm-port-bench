@@ -1,0 +1,1 @@
+問題在於 1.20.1 移植版把控制器的能量輸入面設成 FACING 的逆時針方向，並且 capability 檢查也只接受該方向；原版實際使用順時針方向。原版 `original_TileEntityLaunchController.java` 第 405–406 行回傳 `byIndex().func_176746_e()`，而題目提供的映射指出這是 `rotateY()`，對應 1.20.1 的 `getClockWise()`。我已將 `LaunchControllerBlockEntity.java` 建構子設定與能量 capability 方向檢查中的 `getCounterClockWise()` 都改為 `getClockWise()`，使宣告的輸入面與接受能量 capability 的面一致且符合原版。未執行編譯或測試，依照任務要求。

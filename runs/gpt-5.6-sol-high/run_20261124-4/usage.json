@@ -1,0 +1,12 @@
+{
+  "F": {
+    "input_tokens": 469988,
+    "cached_input_tokens": 438144,
+    "output_tokens": 5438,
+    "reasoning_tokens": 2520,
+    "turns": 1,
+    "seconds": 125.594,
+    "tool_calls": 12,
+    "status": "completed"
+  }
+}

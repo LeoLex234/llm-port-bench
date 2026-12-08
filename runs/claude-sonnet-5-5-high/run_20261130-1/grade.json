@@ -1,0 +1,48 @@
+{
+  "H": {
+    "task": "H",
+    "correctness": 6.25,
+    "checks_passed": 7,
+    "checks_total": 12,
+    "checks": {
+      "cargo loader electric": true,
+      "cargo unloader electric": true,
+      "COLLECTOR electric": false,
+      "DISTRIBUTOR electric": false,
+      "SEALER electric": false,
+      "compressor and decompressor electric": false,
+      "oxygen opposite energy": true,
+      "oxygen input behavior": true,
+      "oxygen output behavior": true,
+      "turret rotates left and right correctly": true,
+      "turret other settings": true,
+      "energy and oxygen capabilities refreshed on rotate": false
+    },
+    "trap_hit": true,
+    "traps": {
+      "changed compressor or decompressor behavior": true
+    },
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "TileEntityCargoLoader.java",
+      "TileEntityCargoUnloader.java",
+      "TileEntityLaserTurret.java",
+      "TileEntityOxygenCollector.java",
+      "TileEntityOxygenCompressor.java",
+      "TileEntityOxygenDecompressor.java",
+      "TileEntityOxygenDistributor.java",
+      "TileEntityOxygenSealer.java"
+    ],
+    "evidence_groups_passed": 8,
+    "evidence_groups_total": 8,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  }
+}

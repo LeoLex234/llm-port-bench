@@ -1,0 +1,12 @@
+{
+  "D": {
+    "input_tokens": 148447,
+    "cached_input_tokens": 137984,
+    "output_tokens": 1075,
+    "reasoning_tokens": 18,
+    "turns": 1,
+    "seconds": 66.0,
+    "tool_calls": 4,
+    "status": "completed"
+  }
+}

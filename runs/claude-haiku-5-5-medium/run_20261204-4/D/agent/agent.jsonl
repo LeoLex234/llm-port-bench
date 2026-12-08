@@ -1,0 +1,3 @@
+{"turn": 0, "event": "started", "backend": "claude"}
+{"turn": 9, "response": "已修正 Launch Controller 的輸入面方向，並寫好 `ANSWER.md`。未編譯或執行任何測試。\n\n**原因：** 原版的電力輸入面是 `getElectricInputDirection()` = `byIndex().rotateY()`（`original_TileEntityLaunchController.java` 第 404–407 行），也就是 `FACING` 順時針轉 90 度。移植版在兩處使用了 `getCounterClockWise()`（逆時針），所以電纜接在正確那一面時拿不到能力。\n\n**修改（`LaunchControllerBlockEntity.java`）：**\n- 第 64 行：建構子中 `EnergySideConfig` 的 INPUT 面，改為 `getClockWise()`。\n- 第 244 行：`getCapability(ENERGY, side)` 的面判斷，改為 `getClockWise()`。\n\n兩處都改是為了讓 side config 與實際暴露的能力面一致。原版檔案未修改。\n\n**不確定之處：** 我假設題目給的 API 對應（`rotateY` ↔ `getClockWise`）正確。若只想修正充電，改第 244 行就足夠，但 side config 會與實際輸入面不符。", "cost_usd": 0.006160910000000001}
+{"turn": 9, "event": "finished", "status": "completed"}

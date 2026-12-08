@@ -1,0 +1,4 @@
+{"turn": 0, "event": "started", "backend": "grok"}
+{"turn": 1, "response": "", "cost_usd": null}
+{"turn": 1, "event": "backend_error", "error_type": "RuntimeError", "error": "grok usage limit reached"}
+{"turn": 1, "event": "finished", "status": "backend_error"}

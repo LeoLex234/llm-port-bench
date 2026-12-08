@@ -1,0 +1,18 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,10 +276,12 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
+-                for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
++                // TileEntitySolar:119 world.canSeeSky read the synchronous height map. 1.20.1's canSeeSky reads the
++                // asynchronous sky-light engine, which lags behind block changes, so scan the column for light blockers instead.
++                for (int y = worldPosition.getY() + 2; valid && y < level.getMaxBuildHeight(); y++) {
+                     BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+-                    if (level.getBlockState(cell).canOcclude()) valid = false;
++                    var cellState = level.getBlockState(cell);
++                    if (cellState.getLightBlock(level, cell) > 0 || (y >= worldPosition.getY() + 3 && cellState.canOcclude())) valid = false;
+                 }
+             } else for (int d = 0; d < 100; d++) {
+                 BlockPos cell = worldPosition.offset(x + (int)(d * sin), 3 + (int)(d * cos), z);

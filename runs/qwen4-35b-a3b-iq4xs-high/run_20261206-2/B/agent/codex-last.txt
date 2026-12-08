@@ -1,0 +1,19 @@
+完成。`zh_tw.json` 已修好，`ANSWER.md` 已寫入。
+
+**新增的 key（4 個）**
+- `gui.cargorocket.status.waiting.1` = `點火裝置`
+- `gui.message.bubble_exp.name` = `氣泡擴大`
+- `gui.message.invalid_address.name` = `無效的唯一坐標`
+- `gui.message.no_valid_blocks.name` = `氣泡內無有效方塊`
+
+**修補的 key（2 個，原值為 `????`）**
+- `gui.launch_controller.desc.0` → `這是發射控制器的$唯一頻率`
+- `gui.message.fully_fueled.name` → `燃料已裝滿`
+
+**驗證結果**
+- key 集合與順序完全符合 `en_us.json`（40 筆），無多餘或缺漏 key。
+- 全部 40 個值都與 `original_zh_tw.lang` 原文位元組相符，檔案內已無 `????`。
+- `zh_tw.json` 維持原檔格式：UTF-8 無 BOM、CRLF、2 空格縮排、結尾無換行，可正常解析為 JSON。
+- 未執行 gradle/java，也未編譯或跑測試；只讀寫了資料夾內的檔案。
+
+檔案位置：`zh_tw.json`、`ANSWER.md:1`。附註：過程中在系統 TEMP 留了三個人暫存檔（`diff.ps1`、`lang_utf8.txt`、`answer.patch`），沙箱政策禁止刪除工作區外的檔案，所以無法清掉。

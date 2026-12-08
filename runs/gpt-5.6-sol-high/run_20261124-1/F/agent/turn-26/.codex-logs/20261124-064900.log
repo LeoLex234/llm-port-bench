@@ -1,0 +1,10 @@
+﻿# cwd=<HOME>\llm\eval\bench\.bench-run-31371d0da09746f1b209cc5f11c47ace\.agent-F\empty mode=read-only resume=False
+# codex exec -c "model_reasoning_effort=\"high\"" -m gpt-5.6-sol -s read-only -C <HOME>\llm\eval\bench\.bench-run-31371d0da09746f1b209cc5f11c47ace\.agent-F\empty --json --color never -o <HOME>\llm\eval\bench\.bench-run-31371d0da09746f1b209cc5f11c47ace\.agent-F\turn-26\.codex-logs\20261124-064900.last.txt - --skip-git-repo-check --ignore-user-config -c features.shell_tool=false -c features.plugins=false -c mcp_servers={} -c approval_policy=never
+{"type":"thread.started","thread_id":"01a20a99-2fcf-77d0-a805-12b5c324d93c"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"read_file\",\"arguments\":{\"path\":\"TASK.md\"}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":17985,"cached_input_tokens":17792,"cache_write_input_tokens":0,"output_tokens":71,"reasoning_output_tokens":44}}
+
+# --- stderr ---
+
+EXIT_CODE=0

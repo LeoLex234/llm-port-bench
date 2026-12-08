@@ -1,0 +1,12 @@
+{
+  "H": {
+    "input_tokens": 175430,
+    "cached_input_tokens": 635214,
+    "output_tokens": 74463,
+    "reasoning_tokens": 58826,
+    "turns": 1,
+    "seconds": 1759.625,
+    "tool_calls": 0,
+    "status": "completed"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "F": {
+    "input_tokens": 1704902,
+    "cached_input_tokens": 1142016,
+    "output_tokens": 10424,
+    "reasoning_tokens": null,
+    "turns": 80,
+    "seconds": 562.109,
+    "tool_calls": 306,
+    "status": "turn_limit"
+  },
+  "G": {
+    "input_tokens": 1698989,
+    "cached_input_tokens": 1261824,
+    "output_tokens": 9504,
+    "reasoning_tokens": null,
+    "turns": 80,
+    "seconds": 550.344,
+    "tool_calls": 368,
+    "status": "turn_limit"
+  },
+  "H": {
+    "input_tokens": 1529716,
+    "cached_input_tokens": 1157632,
+    "output_tokens": 12962,
+    "reasoning_tokens": null,
+    "turns": 80,
+    "seconds": 586.343,
+    "tool_calls": 393,
+    "status": "turn_limit"
+  },
+  "I": {
+    "input_tokens": 168750,
+    "cached_input_tokens": 97280,
+    "output_tokens": 1029,
+    "reasoning_tokens": null,
+    "turns": 10,
+    "seconds": 62.703,
+    "tool_calls": 31,
+    "status": "backend_error"
+  },
+  "J": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 3.64,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "K": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 3.265,
+    "tool_calls": 0,
+    "status": "backend_error"
+  }
+}

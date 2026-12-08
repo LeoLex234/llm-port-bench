@@ -1,0 +1,16 @@
+*** Begin Patch
+*** Update File: port/dimension_type/mars.json
+@@
+-  "fixed_time": 6000,
+   "has_ceiling": false,
+   "has_raids": false,
+-  "has_skylight": false,
++  "has_skylight": true,
+*** Update File: port/dimension_type/venus.json
+@@
+-  "fixed_time": 6000,
+   "has_ceiling": false,
+   "has_raids": false,
+-  "has_skylight": false,
++  "has_skylight": true,
+*** End Patch

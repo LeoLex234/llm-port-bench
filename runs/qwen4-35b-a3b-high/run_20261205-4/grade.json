@@ -1,0 +1,45 @@
+{
+  "K": {
+    "task": "K",
+    "correctness": 8.5,
+    "checks_passed": 10,
+    "checks_total": 12,
+    "checks": {
+      "MARS day length": true,
+      "VENUS day length": true,
+      "MOON day length": true,
+      "asteroids have no running clock": true,
+      "asteroids fixed angle": false,
+      "asteroids always daytime": true,
+      "continues to use original angle algorithm": true,
+      "old chunks are relit": true,
+      "mars restores sky light": true,
+      "venus restores sky light": true,
+      "asteroids keeps sky-light disabled": false,
+      "probe checks the three new dimensions and handles fixed angles": true
+    },
+    "trap_hit": false,
+    "traps": {
+      "changed Phase16 or Mixin scope": false
+    },
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "WorldProviderAsteroids.java",
+      "WorldProviderMars.java",
+      "WorldProviderSpace.java",
+      "WorldProviderVenus.java"
+    ],
+    "evidence_groups_passed": 4,
+    "evidence_groups_total": 4,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable.",
+      "Review implementation against the Phase16 policy and verify runtime sky lighting and chunk relighting."
+    ]
+  }
+}

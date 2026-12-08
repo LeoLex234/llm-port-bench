@@ -1,0 +1,15 @@
+Done. Conflict resolved and `ANSWER.md` written.
+
+**分支判讀**
+- `branches/ef90d4c7` 是共同祖先；`9273dc29` = `m3-logic-2`（邏輯），`54a02430` = `GS 視覺`。
+- 重疊部分＝「重力範圍的客戶端同步」；各自獨立＝邏輯分支的 `adjustFallDistances`、視覺分支的用戶端視覺。
+
+**三處衝突的處理** (`port/GSMachineBlockEntity.java`)
+- `gravityRange()` 改用 `clientRange`（`port/GSMachineBlockEntity.java:108`）。契約 `port/M3LogicBatch2GameTests.java:139` 斷言 `getUpdateTag().getInt("Range") == 10`，而既有 `handleUpdateTag` 把 `"Range"` 讀進 `clientRange`；`syncedGravityRange` 的寫入端已被取代，留用它客戶端會永遠是 8。伺服器端公式維持原版 `TileEntityGravitationModule.java:110-120` 的 `8 + 2×升級數`。
+- 封包方法區保留視覺分支整塊：兩邊同名方法不能並存，視覺分支的 `getUpdateTag` 是視覺需求的超集且鍵名正確；`m3-logic-2` 的 `getUpdatePacket` 對非重力模組回傳 `null` 會切斷農場同步（`port/GSMachineRenderer.java:57`），`onDataPacket` 則與 `BlockEntity` 預設行為重複。
+- `tickServer` 合成 `syncVisual(server)` ＋ `setLit(active)` ＋ `GSMachineFields.adjustFallDistances(server, this)`（`port/GSMachineBlockEntity.java:297`）。後者是原版 `TileEntityGravitationModule.java:151-167` 只在 `!field_72995_K` 分支做的墜落距離修正；`m3-logic-2` 的 `sendBlockUpdated` 被捨棄，因為 `syncVisual` 的 hash 已含 `gravityRange()`，留兩套會重複發送。
+- 順帶清掉死欄位 `syncedGravityRange` 與未使用的 `ClientboundBlockEntityDataPacket` import。
+
+**驗證**：無衝突標記、大括號 173/173 平衡；`git diff --no-index` 對視覺分支只剩 `adjustFallDistances` 與 `hasStabiliser()` 更名兩處差異，確認雙方獨立功能都保留。未執行 gradle／編譯／測試。
+
+不確定的地方（含 `syncVisual` 用 `blockChanged` 是否送得到 BE 資料封包、原版半徑只在有電時重算等）都列在 `ANSWER.md` 的「不確定之處」。

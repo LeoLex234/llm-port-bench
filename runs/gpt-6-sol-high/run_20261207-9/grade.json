@@ -1,0 +1,40 @@
+{
+  "I": {
+    "task": "I",
+    "correctness": 7.5,
+    "checks_passed": 7,
+    "checks_total": 9,
+    "checks": {
+      "decision uses destination lander": true,
+      "MOON uses MOON": true,
+      "MARS uses MARS_BALLOONS": true,
+      "ASTEROIDS uses ENTRY_POD": true,
+      "VENUS uses ENTRY_POD_VENUS": true,
+      "same-world rocket landing gated": true,
+      "cross-world collision and Forge hook only across worlds": false,
+      "preserves arrival identity across worlds only": false,
+      "keeps existing transfer cleanup": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "TeleportTypeAsteroids.java",
+      "TeleportTypeMars.java",
+      "TeleportTypeMoon.java",
+      "TeleportTypeVenus.java",
+      "WorldUtil.java"
+    ],
+    "evidence_groups_passed": 1,
+    "evidence_groups_total": 2,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  }
+}

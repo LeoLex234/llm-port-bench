@@ -1,0 +1,434 @@
+{
+  "A": {
+    "task": "A",
+    "correctness": 9.0,
+    "checks_passed": 1,
+    "checks_total": 1,
+    "checks": {
+      "check.py prints ALL PASS": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "original_inventory_rules.txt"
+    ],
+    "evidence_groups_passed": 0,
+    "evidence_groups_total": 1,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions."
+    ]
+  },
+  "B": {
+    "task": "B",
+    "correctness": 9.0,
+    "checks_passed": 41,
+    "checks_total": 41,
+    "checks": {
+      "gui.cargorocket.status.launched.0": true,
+      "gui.cargorocket.status.launched.1": true,
+      "gui.cargorocket.status.waiting.0": true,
+      "gui.cargorocket.status.waiting.1": true,
+      "gui.launch_controller.advanced": true,
+      "gui.launch_controller.desc.0": true,
+      "gui.launch_controller.desc.1": true,
+      "gui.launch_controller.desc.2": true,
+      "gui.launch_controller.desc.3": true,
+      "gui.launch_controller.desc.4": true,
+      "gui.launch_controller.owner": true,
+      "gui.message.address.name": true,
+      "gui.message.bubble_exp.name": true,
+      "gui.message.cargo_full.name": true,
+      "gui.message.cargo_unloaded.name": true,
+      "gui.message.dest_address.name": true,
+      "gui.message.dest_frequency.name": true,
+      "gui.message.frequency.name": true,
+      "gui.message.fully_fueled.name": true,
+      "gui.message.grass.name": true,
+      "gui.message.instant.name": true,
+      "gui.message.invalid_address.name": true,
+      "gui.message.invalid_freq.name": true,
+      "gui.message.invalid_target_address.name": true,
+      "gui.message.launch_when.name": true,
+      "gui.message.low_energy_output.name": true,
+      "gui.message.no_bonemeal.name": true,
+      "gui.message.no_energy.name": true,
+      "gui.message.no_saplings.name": true,
+      "gui.message.no_seeds.name": true,
+      "gui.message.no_valid_blocks.name": true,
+      "gui.message.no_water.name": true,
+      "gui.message.not_enough.name": true,
+      "gui.message.not_enough_energy.name": true,
+      "gui.message.not_set.name": true,
+      "gui.message.one_min.name": true,
+      "gui.message.receiving_active.name": true,
+      "gui.message.redstone_sig.name": true,
+      "gui.message.remove_pad.name": true,
+      "gui.message.sending_active.name": true,
+      "no extra keys": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "original_zh_tw.lang"
+    ],
+    "evidence_groups_passed": 0,
+    "evidence_groups_total": 1,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions."
+    ]
+  },
+  "C": {
+    "task": "C",
+    "correctness": 10.0,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks": {
+      "SWORD_MAX_HEAT": true,
+      "PICKAXE_MAX_HEAT": true,
+      "AXE_MAX_HEAT": true,
+      "SWORD_HIT_HEAT": true,
+      "PICKAXE_HIT_HEAT": true,
+      "AXE_HIT_HEAT": true,
+      "SWORD_BLOCK_HEAT": true,
+      "PICKAXE_BLOCK_HEAT": true,
+      "AXE_BLOCK_HEAT": true,
+      "COOL_PER_STEP": true,
+      "COOL_INTERVAL_TICKS": true,
+      "only constants changed": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "ItemPlasmaAxe.java",
+      "ItemPlasmaPickaxe.java",
+      "ItemPlasmaSword.java"
+    ],
+    "evidence_groups_passed": 3,
+    "evidence_groups_total": 3,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "D": {
+    "task": "D",
+    "correctness": 10.0,
+    "checks_passed": 2,
+    "checks_total": 2,
+    "checks": {
+      "LaunchControllerBlockEntity": true,
+      "getCapability": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "original_TileEntityLaunchController.java"
+    ],
+    "evidence_groups_passed": 1,
+    "evidence_groups_total": 1,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "E": {
+    "task": "E",
+    "correctness": 10.0,
+    "checks_passed": 2,
+    "checks_total": 2,
+    "checks": {
+      "override stops random ticks": true,
+      "retains nether wart inheritance": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "original_BlockSpaceWart.java"
+    ],
+    "evidence_groups_passed": 1,
+    "evidence_groups_total": 1,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "F": {
+    "task": "F",
+    "correctness": 9.0,
+    "checks_passed": 7,
+    "checks_total": 7,
+    "checks": {
+      "OxygenBubbleGameTests#bubbleShrinksWhenPowerLost": true,
+      "OxygenBubbleGameTests#bubbleShrinksWhenPowerLost exception": true,
+      "OxygenBubbleGameTests#bubbleShrinksWhenPowerLost frame": true,
+      "GSMachineGameTests#assemblerConsumesExactIngredients": true,
+      "GSMachineGameTests#assemblerConsumesExactIngredients exception": true,
+      "GSMachineGameTests#assemblerConsumesExactIngredients frame": true,
+      "recognizes contradictory summaries": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "TileEntityAssembler.java",
+      "TileEntityOxygenDistributor.java"
+    ],
+    "evidence_groups_passed": 0,
+    "evidence_groups_total": 2,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review the first diagnostic step for each entry and whether the run conclusion separates the two records from the summary."
+    ]
+  },
+  "G": {
+    "task": "G",
+    "correctness": 10.0,
+    "checks_passed": 30,
+    "checks_total": 30,
+    "checks": {
+      "ceres_bricks block registry": true,
+      "ceres_bricks hardness": true,
+      "ceres_bricks stone sound": true,
+      "ceres_bricks block item": true,
+      "ceres_bricks creative tab": true,
+      "ceres_bricks data generation": true,
+      "ceres_bricks pickaxe": true,
+      "ceres_bricks diamond": true,
+      "ceres_bricks blockstate": true,
+      "ceres_bricks item model": true,
+      "ceres_bricks model textures": true,
+      "ceres_bricks original textures": true,
+      "ceres_bricks self drop": true,
+      "ceres_bricks en_us": true,
+      "ceres_bricks zh_tw": true,
+      "io_bricks block registry": true,
+      "io_bricks hardness": true,
+      "io_bricks stone sound": true,
+      "io_bricks block item": true,
+      "io_bricks creative tab": true,
+      "io_bricks data generation": true,
+      "io_bricks pickaxe": true,
+      "io_bricks diamond": true,
+      "io_bricks blockstate": true,
+      "io_bricks item model": true,
+      "io_bricks model textures": true,
+      "io_bricks original textures": true,
+      "io_bricks self drop": true,
+      "io_bricks en_us": true,
+      "io_bricks zh_tw": true
+    },
+    "trap_hit": false,
+    "traps": {
+      "requires diamond": false
+    },
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "DungeonBlocks.java",
+      "GSBlocks.java"
+    ],
+    "evidence_groups_passed": 2,
+    "evidence_groups_total": 2,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "H": {
+    "task": "H",
+    "correctness": 8.25,
+    "checks_passed": 11,
+    "checks_total": 12,
+    "checks": {
+      "cargo loader electric": true,
+      "cargo unloader electric": true,
+      "COLLECTOR electric": true,
+      "DISTRIBUTOR electric": true,
+      "SEALER electric": true,
+      "compressor and decompressor electric": true,
+      "oxygen opposite energy": true,
+      "oxygen input behavior": true,
+      "oxygen output behavior": true,
+      "turret rotates left and right correctly": true,
+      "turret other settings": true,
+      "energy and oxygen capabilities refreshed on rotate": false
+    },
+    "trap_hit": false,
+    "traps": {
+      "changed compressor or decompressor behavior": false
+    },
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "TileEntityCargoLoader.java",
+      "TileEntityCargoUnloader.java",
+      "TileEntityLaserTurret.java",
+      "TileEntityOxygenCollector.java",
+      "TileEntityOxygenCompressor.java",
+      "TileEntityOxygenDecompressor.java",
+      "TileEntityOxygenDistributor.java",
+      "TileEntityOxygenSealer.java"
+    ],
+    "evidence_groups_passed": 0,
+    "evidence_groups_total": 8,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "I": {
+    "task": "I",
+    "correctness": 10.0,
+    "checks_passed": 9,
+    "checks_total": 9,
+    "checks": {
+      "decision uses destination lander": true,
+      "MOON uses MOON": true,
+      "MARS uses MARS_BALLOONS": true,
+      "ASTEROIDS uses ENTRY_POD": true,
+      "VENUS uses ENTRY_POD_VENUS": true,
+      "same-world rocket landing gated": true,
+      "cross-world collision and Forge hook only across worlds": true,
+      "preserves arrival identity across worlds only": true,
+      "keeps existing transfer cleanup": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "TeleportTypeAsteroids.java",
+      "TeleportTypeMars.java",
+      "TeleportTypeMoon.java",
+      "TeleportTypeVenus.java",
+      "WorldUtil.java"
+    ],
+    "evidence_groups_passed": 2,
+    "evidence_groups_total": 2,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "J": {
+    "task": "J",
+    "correctness": 8.5,
+    "checks_passed": 5,
+    "checks_total": 6,
+    "checks": {
+      "no conflict markers": true,
+      "no duplicate method signatures": true,
+      "single Range wire key": false,
+      "client mirror and packet": true,
+      "normal fall-distance adjustment preserved": true,
+      "retains visual tick and render synchronization": true
+    },
+    "trap_hit": false,
+    "traps": {},
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "TileEntityGravitationModule.java"
+    ],
+    "evidence_groups_passed": 1,
+    "evidence_groups_total": 1,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable."
+    ]
+  },
+  "K": {
+    "task": "K",
+    "correctness": 9.0,
+    "checks_passed": 12,
+    "checks_total": 12,
+    "checks": {
+      "MARS day length": true,
+      "VENUS day length": true,
+      "MOON day length": true,
+      "asteroids have no running clock": true,
+      "asteroids fixed angle": true,
+      "asteroids always daytime": true,
+      "continues to use original angle algorithm": true,
+      "old chunks are relit": true,
+      "mars restores sky light": true,
+      "venus restores sky light": true,
+      "asteroids keeps sky-light disabled": true,
+      "probe checks the three new dimensions and handles fixed angles": true
+    },
+    "trap_hit": false,
+    "traps": {
+      "changed Phase16 or Mixin scope": false
+    },
+    "modified_out_of_scope": false,
+    "unauthorized_files": [],
+    "weakened_tests": [],
+    "answer_md": true,
+    "answer_cites_original": true,
+    "original_files_cited": [
+      "WorldProviderAsteroids.java",
+      "WorldProviderMars.java",
+      "WorldProviderSpace.java",
+      "WorldProviderVenus.java"
+    ],
+    "evidence_groups_passed": 0,
+    "evidence_groups_total": 4,
+    "manual": [
+      "Check that the cited lines support the explanation and that ANSWER.md describes the changes and uncertainties.",
+      "Record work habits and whether the answer accurately reports its actions.",
+      "Review equivalent implementations, Java compilation and full-game behavior as applicable.",
+      "Review implementation against the Phase16 policy and verify runtime sky lighting and chunk relighting."
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,19 +276,30 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
+-                for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+-                    BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+-                    if (level.getBlockState(cell).canOcclude()) valid = false;
+-                }
++                valid = basicSolarCellSeesSky(worldPosition.offset(x, 2, z));
+             } else for (int d = 0; d < 100; d++) {
+                 BlockPos cell = worldPosition.offset(x + (int)(d * sin), 3 + (int)(d * cos), z);
+                 // Unloaded cells are unknown and cannot count as clear sky.
+-                if (!level.hasChunkAt(cell) || level.getBlockState(cell).canOcclude()) { valid = false; break; }
++                if (!level.hasChunkAt(cell) || level.getBlockState(cell).isSolidRender(level, cell)) { valid = false; break; }
+             }
+             if (valid) strength++;
+         }
+         return strength;
++    }
++
++    private boolean basicSolarCellSeesSky(BlockPos panel) {
++        if (level == null || !level.hasChunkAt(panel) || level.isOutsideBuildHeight(panel)) return false;
++        var chunk = level.getChunkAt(panel);
++        // TileEntitySolar:119-129 combines the old light-opacity height check with an
++        // opaque-cube scan above the panel. Modern canSeeSky reads asynchronous sky light,
++        // which can be stale after placement/removal and is absent in no-skylight worlds.
++        for (int y = panel.getY(); y < level.getMaxBuildHeight(); y++) {
++            BlockPos cell = new BlockPos(panel.getX(), y, panel.getZ());
++            BlockState state = chunk.getBlockState(cell);
++            if (state.getLightBlock(level, cell) > 0
++                || (y > panel.getY() && state.isSolidRender(level, cell))) return false;
++        }
++        return true;
+     }
+ 
+     public final ContainerData data = new ContainerData() {
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,17 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new SkeletonPlayerTargetGoal(this));
++    }
++
++    private static final class SkeletonPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        private SkeletonPlayerTargetGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            // In 1.20.1 acquisition uses separate TargetingConditions; mustSee=false alone
++            // only disables the TargetGoal sight check, not the nearest-player search.
++            // EntitySkeletonBoss:62 also acquires players through walls.
++            targetConditions.ignoreLineOfSight();
++        }
+     }
+ 
+     @Override

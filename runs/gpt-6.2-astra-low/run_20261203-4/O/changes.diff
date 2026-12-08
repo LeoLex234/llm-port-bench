@@ -1,0 +1,19 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,15 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new NearestPlayerGoal(this));
++    }
++
++    private static final class NearestPlayerGoal extends NearestAttackableTargetGoal<Player> {
++        NearestPlayerGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            // Candidate selection has its own sight check, independent of mustSee.
++            targetConditions.ignoreLineOfSight();
++        }
+     }
+ 
+     @Override

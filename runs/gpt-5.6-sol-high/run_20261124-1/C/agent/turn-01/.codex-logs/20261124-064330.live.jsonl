@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20a94-2426-7982-ae1a-a12487c0e049"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"operations\":[{\"name\":\"read_file\",\"arguments\":{\"path\":\"TASK.md\"}}],\"done\":false}"}}
+{"type":"turn.completed","usage":{"input_tokens":12918,"cached_input_tokens":10496,"cache_write_input_tokens":0,"output_tokens":25,"reasoning_output_tokens":0}}

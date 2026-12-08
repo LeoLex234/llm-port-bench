@@ -1,0 +1,1 @@
+{"operations":[{"name":"read_file","arguments":{"path":"gradle.log","offset":163,"limit":400}},{"name":"read_file","arguments":{"path":"gradle.log","offset":563,"limit":400}},{"name":"read_file","arguments":{"path":"gradle.log","offset":963,"limit":400}},{"name":"read_file","arguments":{"path":"gradle.log","offset":1363,"limit":400}}],"done":false}

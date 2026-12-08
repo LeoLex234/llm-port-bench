@@ -1,0 +1,12 @@
+{
+  "O": {
+    "input_tokens": 70942,
+    "cached_input_tokens": 924544,
+    "output_tokens": 38299,
+    "reasoning_tokens": 35398,
+    "turns": 16,
+    "seconds": 360.063,
+    "tool_calls": 0,
+    "status": "backend_error"
+  }
+}

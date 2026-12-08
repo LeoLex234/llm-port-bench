@@ -1,0 +1,1 @@
+{"operations":[{"name":"list_dir","arguments":{"path":"."}},{"name":"read_file","arguments":{"path":"en_us.json","offset":0,"limit":200}},{"name":"read_file","arguments":{"path":"zh_tw.json","offset":0,"limit":200}}],"done":false}

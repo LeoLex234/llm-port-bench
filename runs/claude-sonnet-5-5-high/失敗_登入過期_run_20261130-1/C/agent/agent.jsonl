@@ -1,0 +1,4 @@
+{"turn": 0, "event": "started", "backend": "claude"}
+{"turn": 1, "response": "Failed to authenticate: OAuth session expired and could not be refreshed", "cost_usd": 0}
+{"turn": 1, "event": "backend_error", "error_type": "RuntimeError", "error": "claude run failed: {\"subtype\": \"success\", \"is_error\": true, \"result\": \"Failed to authenticate: OAuth session expired and could not be refreshed\"}"}
+{"turn": 1, "event": "finished", "status": "backend_error"}

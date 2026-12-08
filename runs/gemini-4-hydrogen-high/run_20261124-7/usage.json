@@ -1,0 +1,12 @@
+{
+  "K": {
+    "input_tokens": 148811,
+    "cached_input_tokens": 1454465,
+    "output_tokens": 91221,
+    "reasoning_tokens": 58998,
+    "turns": 1,
+    "seconds": 478.734,
+    "tool_calls": 0,
+    "status": "completed"
+  }
+}

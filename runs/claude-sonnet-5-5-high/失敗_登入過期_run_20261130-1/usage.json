@@ -1,0 +1,112 @@
+{
+  "A": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.469,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "B": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.219,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "C": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.281,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "D": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.203,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "E": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.204,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "F": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.218,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "G": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.204,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "H": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.219,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "I": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.203,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "J": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.25,
+    "tool_calls": 0,
+    "status": "backend_error"
+  },
+  "K": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": null,
+    "turns": 1,
+    "seconds": 1.234,
+    "tool_calls": 0,
+    "status": "backend_error"
+  }
+}

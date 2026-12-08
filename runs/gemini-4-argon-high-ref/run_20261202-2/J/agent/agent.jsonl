@@ -1,0 +1,4 @@
+{"turn": 0, "event": "started", "backend": "gemini"}
+{"turn": 1, "response": ""}
+{"turn": 1, "event": "backend_error", "error_type": "RuntimeError", "error": "agy run failed: invalid model selection (--model \"gemini-4-argon-high\" --effort \"high\"): --effort is not supported for model \"gemini-4-argon-high\""}
+{"turn": 1, "event": "finished", "status": "backend_error"}

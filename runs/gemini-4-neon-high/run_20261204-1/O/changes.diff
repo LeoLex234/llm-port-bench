@@ -1,0 +1,63 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -269,6 +269,16 @@
+         }
+         return true;
+     }
++    /** 1.12 World.canSeeSky reads the synchronous light-opacity height map rather than 1.20's async sky light engine. */
++    private boolean cellSeesSky(BlockPos pos) {
++        if (level == null || !level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) return false;
++        var chunk = level.getChunkAt(pos);
++        for (int y = pos.getY(); y < level.getMaxBuildHeight(); y++) {
++            BlockPos scan = new BlockPos(pos.getX(), y, pos.getZ());
++            if (chunk.getBlockState(scan).getLightBlock(level, scan) > 0) return false;
++        }
++        return true;
++    }
+     public int measureSolarStrength() {
+         int strength = 0;
+         double sin = -Math.sin((currentAngle - 77.5) / (180.0 / Math.PI));
+@@ -276,7 +286,7 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
++                valid = cellSeesSky(worldPosition.offset(x, 2, z));
+                 for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+                     BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+                     if (level.getBlockState(cell).canOcclude()) valid = false;
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,31 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        // 1.20.1 NearestAttackableTargetGoal leaves TargetingConditions.forCombat() checking line of sight even when
++        // mustSee is false, and findTarget() does not enforce mustReach (EntityAITarget.canEasilyReach).
++        targetSelector.addGoal(2, new NearestAttackableTargetGoal<Player>(this, Player.class, false, true) {
++            {
++                this.targetConditions.ignoreLineOfSight();
++            }
++
++            @Override
++            protected void findTarget() {
++                super.findTarget();
++                if (this.target != null && (!this.mob.isWithinRestriction(this.target.blockPosition()) || !canReachTarget(this.target))) {
++                    this.target = null;
++                }
++            }
++
++            private boolean canReachTarget(net.minecraft.world.entity.LivingEntity candidate) {
++                var path = this.mob.getNavigation().createPath(candidate, 0);
++                if (path == null) return false;
++                var end = path.getEndNode();
++                if (end == null) return false;
++                int dx = end.x - candidate.getBlockX();
++                int dz = end.z - candidate.getBlockZ();
++                return (double) (dx * dx + dz * dz) <= 2.25D;
++            }
++        });
+     }
+ 
+     @Override

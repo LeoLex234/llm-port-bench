@@ -1,0 +1,12 @@
+{
+  "N": {
+    "input_tokens": 364457,
+    "cached_input_tokens": 337024,
+    "output_tokens": 3792,
+    "reasoning_tokens": 696,
+    "turns": 1,
+    "seconds": 125.641,
+    "tool_calls": 12,
+    "status": "completed"
+  }
+}

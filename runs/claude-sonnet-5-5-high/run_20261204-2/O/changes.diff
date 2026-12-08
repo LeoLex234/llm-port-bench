@@ -1,0 +1,38 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/blockentity/PowerMachineBlockEntity.java
+@@ -276,10 +276,14 @@
+         for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) {
+             boolean valid = true;
+             if (kind == PowerMachineKind.BASIC_SOLAR) {
+-                valid = level.canSeeSky(worldPosition.offset(x, 2, z));
+-                for (int y = worldPosition.getY() + 3; valid && y < level.getMaxBuildHeight(); y++) {
+-                    BlockPos cell = new BlockPos(worldPosition.getX() + x, y, worldPosition.getZ() + z);
+-                    if (level.getBlockState(cell).canOcclude()) valid = false;
++                // TileEntitySolar:119 used the synchronous 1.12.2 heightmap (World.canSeeSky). 1.20.1 Level.canSeeSky reads the
++                // asynchronously updated sky light, which lags behind block changes, so read the blocks directly instead.
++                BlockPos.MutableBlockPos cell = new BlockPos.MutableBlockPos();
++                for (int y = worldPosition.getY() + 2; valid && y < level.getMaxBuildHeight(); y++) {
++                    cell.set(worldPosition.getX() + x, y, worldPosition.getZ() + z);
++                    if (!level.hasChunkAt(cell)) { valid = false; break; }
++                    BlockState above = level.getBlockState(cell);
++                    if (above.getLightBlock(level, cell) > 0 || (y >= worldPosition.getY() + 3 && above.canOcclude())) valid = false;
+                 }
+             } else for (int d = 0; d < 100; d++) {
+                 BlockPos cell = worldPosition.offset(x + (int)(d * sin), 3 + (int)(d * cos), z);
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -150,10 +150,11 @@
+         super.tick();
+         if (level().isClientSide) return;
+         triggerFindMoonBoss();
+-        // EntitySkeletonBoss:171-179: the nearest AI-targetable player (1.12.2 CAN_AI_TARGET skips creative and spectators,
+-        // which is "true" in 1.20.1) only becomes the grab candidate. The attack target comes from the goal selector alone.
++        // EntitySkeletonBoss:171 calls getClosestPlayer(..., 20.0, false): the 1.12.2 "spectator" flag false selects
++        // NOT_SPECTATING, so creative players are grab candidates too (only true selects CAN_AI_TARGET). In 1.20.1 that is
++        // filterCreative=false. The attack target comes from the goal selector alone.
+         // The 1.12.2 else branch also clears the candidate whenever it is already the nearest player.
+-        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, true);
++        Player nearest = level().getNearestPlayer(getX(), getY(), getZ(), 20.0D, false);
+         if (nearest != null && nearest != captureTarget) {
+             if (distanceToSqr(nearest) < 400.0D) captureTarget = nearest;
+         } else {

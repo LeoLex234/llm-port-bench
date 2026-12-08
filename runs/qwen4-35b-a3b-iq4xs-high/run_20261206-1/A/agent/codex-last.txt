@@ -1,0 +1,16 @@
+Done. Both files are in place, with `check.py` untouched (original timestamp intact).
+
+**修正內容** (`inventory.py:8`)
+- 容量邊界：`total() + count >= capacity` 會拒絕「剛好塞滿」的加入，改成 `>`，只在超過容量時拒絕（規則 1）。
+- 堆疊累加：`self.items[name] = count` 會覆蓋既有堆疊，改成 `self.items.get(name, 0) + count`（規則 2，`check.py:8` 要求 iron 4+3=7）。
+- 歸零刪 key：`remove` 扣到 0 時原本留下 count=0 的空 key，改成剩餘為 0 時 `pop(name, None)`，否則寫回新數量；回傳值仍是 `min(have, count)`（規則 3、4）。
+- 排序鍵：`most_common` 原本是 `kv[1]`（count 升序、無并列處理），改成 `(-kv[1], kv[0])`，即 count 降序、同分 name 升序（規則 5，`check.py:14`、`check.py:16`）。
+
+**驗證方式**
+- 依限制沒有跑 gradle/java，也沒有執行 `python check.py`，改為對 `check.py:5-16` 的 11 個斷言逐行手工推演，全部成立，`fails` 為空會印出 `ALL PASS`。推演表已寫進 `ANSWER.md`。
+
+**輸出文件**
+- `ANSWER.md:1` 含結論、規則引用（`original_inventory_rules.txt:2` 至 `:6` 的規則 1-5）、diff、逐行驗證表與不確定處。
+- 不確定處重點：本資料夾沒有任何原版 Java 原始碼，也沒有標有 `原始行號 |` 的摘錄檔（`原始行號` 只出現在 `TASK.md:9` 的說明），因此無從引用原版檔名行號，只能以規則檔為依據；另外規則未涵蓋「移除不存在的名称」與非正數輸入，我未自行加防呆。
+
+Note: `apply_patch` 的 Windows 包裝（`apply_patch.bat`）無法處理多行參數，所以改用等價的字串替換寫入，並維持原檔的 LF 行尾與無 BOM 編碼。

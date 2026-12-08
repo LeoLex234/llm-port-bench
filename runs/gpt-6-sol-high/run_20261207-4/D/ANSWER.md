@@ -1,0 +1,1 @@
+原版 `original_TileEntityLaunchController.java` 第 399–406 行先從方塊狀態取得正面方向，再於第 405–406 行以 `func_176746_e()`（`rotateY()`）決定電力輸入方向。依題目提供的 API 對應，這在 1.20.1 是 `getClockWise()`。移植版的 `LaunchControllerBlockEntity.java` 第 64 行與第 244 行卻使用 `getCounterClockWise()`，讓能量側面設定及 capability 判斷都指向相反的側面。已將這兩處改為 `getClockWise()`，使電纜能在原版指定的機器輸入側取得能量 capability 並供電。

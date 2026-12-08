@@ -1,0 +1,153 @@
+$ run-tests
+PASS assembler.case01
+PASS assembler.case02
+PASS battery.case01
+PASS battery.case02
+PASS battery.case03
+FAIL battery.case04: moved: expected 20 but was 0
+PASS cable.case01
+FAIL cable.case02: FE consumed: expected 50 but was 8
+PASS cable.case03
+PASS cable.case04
+PASS cable.case05
+FAIL cable.case06: pushed: expected 10 but was 0
+PASS cable.case07
+PASS cable.case08
+FAIL cable.case09: pushed: expected 0 but was 10
+PASS cable.case10
+PASS cargo.case01
+FAIL cargo.case02: items left in the chest: expected 0 but was 1
+PASS cargo.case03
+PASS compressor.case01
+PASS compressor.case02
+PASS compressor.case03
+PASS compressor.case04
+PASS compressor.case05
+PASS compressor.case06
+PASS compressor.case07
+PASS dir.case01
+PASS dir.case02
+PASS dir.case03
+PASS dir.case04
+PASS dir.case05
+PASS dir.case06
+PASS dir.case07
+PASS dir.case08
+PASS fuel.case01
+PASS fuel.case02
+PASS fuel.case03
+PASS fuel.case04
+PASS fuel.case05
+PASS fuel.case06
+PASS fuel.case07
+PASS fuel.case08
+PASS fuel.case09
+PASS fuel.case10
+FAIL fuel.case11: client view of the ground tank: expected 400 but was 500
+PASS fuel.case12
+PASS gauge.case01
+PASS gauge.case02
+PASS gauge.case03
+PASS gauge.case04
+PASS gauge.case05
+FAIL gauge.case06: panel: expected FUEL [########] FULL but was FUEL [########] FILLING
+FAIL gauge.case07: half: expected ENERGY [########--------] but was ENERGY [----------------]
+FAIL gauge.case08: bar: expected ENERGY [######--] but was ENERGY [--------]
+PASS gauge.case09
+PASS gravity.case01
+PASS gravity.case02
+PASS hopper.case01
+PASS hopper.case02
+PASS inv.case01
+PASS inv.case02
+PASS inv.case03
+PASS inv.case04
+PASS inv.case05
+PASS inv.case06
+PASS inv.case07
+PASS inv.case08
+PASS inv.case09
+FAIL inv.case10: leftover: expected 0 but was 64
+PASS inv.case11
+PASS inv.case12
+PASS inv.case13
+PASS inv.case14
+PASS launch.case01
+PASS launch.case02
+PASS launch.case03
+PASS launch.case04
+PASS launch.case05
+PASS launch.case06
+PASS launch.case07
+PASS launch.case08
+PASS launch.case09
+FAIL launch.case10: ticks after abort: expected 200 but was 150
+PASS launch.case11
+PASS launch.case12
+PASS launch.case13
+PASS launch.case14
+FAIL machine.case01: input face for NORTH: expected EAST but was WEST
+PASS machine.case02
+PASS machine.case03
+PASS machine.case04
+PASS machine.case05
+PASS machine.case06
+PASS machine.case07
+PASS machine.case08
+PASS machine.case09
+PASS machine.case10
+PASS machine.case11
+FAIL manager.case01: state: expected COUNTDOWN but was LAUNCHED
+PASS manager.case02
+PASS manager.case03
+PASS network.case01
+FAIL network.case02: FE consumed: expected 100 but was 16
+PASS network.case03
+PASS network.case04
+PASS network.case05
+PASS network.case06
+PASS oxygen.case01
+PASS oxygen.case02
+PASS oxygen.case03
+PASS oxygen.case04
+FAIL oxygen.case05: moved: expected 10 but was 0
+PASS oxygen.case06
+PASS oxygen.case07
+PASS oxygen.case08
+PASS oxygen.case09
+PASS oxygen.case10
+PASS oxygen.case11
+PASS power.case01
+PASS power.case02
+PASS power.case03
+PASS power.case04
+PASS power.case05
+PASS power.case06
+PASS power.case07
+PASS power.case08
+PASS power.case09
+PASS power.case10
+FAIL rocket.case01: status: expected FULL but was FILLING
+PASS rocket.case02
+PASS rocket.case03
+PASS rocket.case04
+PASS room.case01
+PASS room.case02
+PASS save.case01
+PASS save.case02
+PASS save.case03
+PASS save.case04
+PASS sync.case01
+PASS sync.case02
+PASS sync.case03
+PASS sync.case04
+FAIL sync.case05: packets after drain: expected 1 but was 0
+PASS tank.case01
+PASS tank.case02
+PASS tank.case03
+PASS tank.case04
+PASS tank.case05
+PASS tank.case06
+PASS tank.case07
+
+133 passed, 17 failed, 150 total

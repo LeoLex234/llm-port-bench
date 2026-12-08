@@ -1,0 +1,52 @@
+{
+  "A": {
+    "input_tokens": 12,
+    "cached_input_tokens": 166183,
+    "output_tokens": 3238,
+    "reasoning_tokens": null,
+    "turns": 10,
+    "seconds": 40.187,
+    "tool_calls": 9,
+    "status": "completed"
+  },
+  "B": {
+    "input_tokens": 12,
+    "cached_input_tokens": 197734,
+    "output_tokens": 3423,
+    "reasoning_tokens": null,
+    "turns": 8,
+    "seconds": 41.703,
+    "tool_calls": 7,
+    "status": "completed"
+  },
+  "C": {
+    "input_tokens": 12,
+    "cached_input_tokens": 195350,
+    "output_tokens": 4092,
+    "reasoning_tokens": null,
+    "turns": 9,
+    "seconds": 44.641,
+    "tool_calls": 8,
+    "status": "completed"
+  },
+  "D": {
+    "input_tokens": 14,
+    "cached_input_tokens": 262529,
+    "output_tokens": 2566,
+    "reasoning_tokens": null,
+    "turns": 9,
+    "seconds": 38.219,
+    "tool_calls": 8,
+    "status": "completed"
+  },
+  "E": {
+    "input_tokens": 12,
+    "cached_input_tokens": 183420,
+    "output_tokens": 3734,
+    "reasoning_tokens": null,
+    "turns": 10,
+    "seconds": 44.735,
+    "tool_calls": 9,
+    "status": "completed"
+  }
+}

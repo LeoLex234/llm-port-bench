@@ -1,0 +1,3 @@
+{"turn": 0, "event": "started", "backend": "codexlocal"}
+{"turn": 1, "event": "backend_error", "error_type": "TimeoutExpired", "error": "Command '['<HOME>\\\\AppData\\\\Local\\\\OpenAI\\\\Codex\\\\bin\\\\9e1da79431da526b\\\\codex.exe', 'exec', '--ignore-user-config', '--skip-git-repo-check', '--ephemeral', '-s', 'workspace-write', '-C', '<HOME>\\\\llm\\\\eval\\\\bench\\\\.bench-run-28af5e6b597e41759aadbd7c93248014\\\\G', '--json', '--color', 'never', '-o', '<HOME>\\\\llm\\\\eval\\\\bench\\\\.bench-run-28af5e6b597e41759aadbd7c93248014\\\\."}
+{"turn": 1, "event": "finished", "status": "backend_error"}

@@ -1,0 +1,34 @@
+原始行號 | 原始內容
+ 218 |     'IClassTransformer',
+ 219 |     'IFMLLoadingPlugin',
+ 220 |     'net.minecraft.launchwrapper'
+ 221 | ]
+ 222 | 
+ 223 | // Reviewed call sites with no public Forge 47.4.10 replacement. Each entry allows only the listed
+ 224 | // tokens in one file whose LF-normalised SHA-256 is pinned; any edit needs a new review.
+ 225 | def phase16SourceExceptions = [
+ 226 |     'galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/client/LanderCamera.java': [
+ 227 |         tokens: ['java.lang.reflect.'],
+ 228 |         sha256: '71edc7274e817dec6da52d3220ade3bd2ac9a0859152873e16385e9a5b693cbf',
+ 229 |         reason: 'Original EntityLander 15-block camera; Camera.setPosition is protected and Forge 47 has no camera position or distance hook'
+ 230 |     ],
+ 231 |     'galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/mixin/w1/LevelPlanetTimeMixin.java': [
+ 232 |         tokens: ['org.spongepowered.asm.mixin'],
+ 233 |         sha256: '69bafc3c6f7093ccd51c82a712ab9c7785bfc16bfdb5995d920647674b445931',
+ 234 |         reason: 'W1 WorldProviderSpace planet day length; LevelTimeAccess.getTimeOfDay is an interface default with no Forge 47 hook'
+ 235 |     ]
+ 236 | ]
+ 237 | 
+ 238 | // Reviewed runtime patch resources. Same pinning rule as source exceptions; any other mixins*.json,
+ 239 | // access transformer or edit of a pinned file is still rejected.
+ 240 | def phase16ResourceExceptions = [
+ 241 |     'galacticraft/src/main/resources/mixins.galacticraftcore.w1.json': [
+ 242 |         sha256: 'cafd13bf2f080dd68bb4e4ba0ada5f46ae4fa933446335720580c3471732aaa5',
+ 243 |         reason: 'W1 single mixin config for LevelPlanetTimeMixin'
+ 244 |     ]
+ 245 | ]
+ 246 | 
+ 247 | def phase16NormalisedSha256 = { File source ->
+ 248 |     def text = new String(source.bytes, 'UTF-8').replace('\r\n', '\n')
+ 249 |     java.security.MessageDigest.getInstance('SHA-256').digest(text.getBytes('UTF-8')).encodeHex().toString()
+ 250 | }

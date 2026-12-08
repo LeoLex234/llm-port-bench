@@ -1,0 +1,40 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,36 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new LegacyNearestPlayerTargetGoal(this));
++    }
++
++    /**
++     * 1.20.1 NearestAttackableTargetGoal ignores mustSee/mustReach when it picks a target: its TargetingConditions
++     * always require line of sight and never check reachability. 1.12.2 EntityAINearestAttackableTarget.shouldExecute
++     * filtered every player through EntityAITarget.isSuitableTarget(checkSight=false, nearbyOnly=true): no sight
++     * check, but the canEasilyReach path test (shared 10-14 tick cache); the nearest suitable player wins.
++     */
++    private static final class LegacyNearestPlayerTargetGoal extends NearestAttackableTargetGoal<Player> {
++        LegacyNearestPlayerTargetGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++        }
++
++        @Override
++        protected void findTarget() {
++            var conditions = net.minecraft.world.entity.ai.targeting.TargetingConditions.forCombat()
++                .range(getFollowDistance()).ignoreLineOfSight();
++            Player nearest = null;
++            double best = -1.0D;
++            for (Player player : mob.level().players()) {
++                double distance = player.distanceToSqr(mob.getX(), mob.getEyeY(), mob.getZ());
++                if (best >= 0.0D && distance >= best) continue;
++                // TargetGoal.canAttack: conditions, home restriction and (mustReach) the cached path test.
++                if (!canAttack(player, conditions)) continue;
++                nearest = player;
++                best = distance;
++            }
++            target = nearest;
++        }
+     }
+ 
+     @Override

@@ -1,0 +1,11 @@
+已完成。
+
+**修改內容**
+- `port/RocketTravel.java:41` 移除同維度的提前返回（原本只 `source.prepareArrival(landing)` 就回 `SUCCESS`，玩家抵達時仍坐在火箭上），改成 `boolean dimensionChange = target != source.level();`，讓同維度與跨維度共用同一套抵達載具建立流程（`LanderKind.forDestination` → 月球登月艙／火星登陸氣球／小行星與金星進入莢；無專用載具則走既有的複製火箭分支）。
+- 跨維度檢查保留但只在真正換維度時執行：`target.getEntity(source.getUUID())` 與 `ForgeHooks.onTravelToDimension(...)` 加上 `dimensionChange &&`；同維度另依 `WorldUtil.java:653` 呼叫 `pilot.closeContainer()` 關閉星球選擇介面。
+- 跨維度流程、`lander.prepare/pause/resume`、`addFreshEntity`、成功時的降落子收合，以及 `finally` 中失敗時的乘員回滾都未更動；同維度時 `origin == target`，回滾仍走 `arrival.discard(); pilot.startRiding(source, true);`。
+
+**依據**
+- `WorldUtil.java:651-671`（同維度分支無「跳過抵達流程」特例）、`:656-657`（出生點取自骑乘火箭）、`:662`（只移動一次）、`:710-728`（飛船進世界＋`dismountRidingEntity`）、`:751`（`onSpaceDimensionChanged`），搭配 `TeleportTypeMoon/Mars/Venus/Asteroids`、`ITeleportType.java`、`port/LanderKind.java` 與 `port/M3bPlanetLanderGameTests.java` 的映射斷言。
+
+**ANSWER.md** 已寫入 `ANSWER.md:1`，含原因、行號依據、修改說明與不確定處（`capabilities.isFlying = false`（:670）、`setUsingPlanetSelectionGui`（:655）、`transferInv` 相關火箭物品處理（:684-702）未移植，以及同維度短時間同 UUID 實體的問題）。依指示未執行 gradle、編譯或測試。

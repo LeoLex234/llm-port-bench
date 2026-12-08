@@ -1,0 +1,525 @@
+import groovy.json.JsonSlurper
+import java.util.zip.ZipFile
+
+plugins {
+    id 'base'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)' apply false
+    id 'org.spongepowered.mixin' version '0.7.38' apply false
+}
+
+group = providers.gradleProperty('mod_group_id').get()
+version = providers.gradleProperty('mod_version').get()
+
+allprojects {
+    group = rootProject.group
+    version = rootProject.version
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+tasks.register('auditLegacyJars', Exec) {
+    group = 'verification'
+    description = 'Regenerates the preserved phase-one audit reports.'
+    workingDir rootDir
+    commandLine((findProperty('pythonExecutable') ?: 'python').toString(), 'tools/audit_legacy_jars.py')
+
+    inputs.files(fileTree('legacy-jars') { include '*.jar' })
+    inputs.file('tools/audit_legacy_jars.py')
+    inputs.dir('analysis/decompiled')
+    outputs.dir('analysis/reports')
+}
+
+tasks.register('verifyLegacyAudit') {
+    group = 'verification'
+    description = 'Checks that phase-one evidence remains present and unchanged in scope.'
+
+    doLast {
+        def summaryFile = file('analysis/reports/summary.json')
+        if (!summaryFile.isFile()) {
+            throw new GradleException("Missing audit summary: ${summaryFile}")
+        }
+
+        def summary = new JsonSlurper().parse(summaryFile)
+        def expectedClasses = [galacticraft: 1438, asmodeuscore: 226, galaxyspace: 879]
+        expectedClasses.each { module, expected ->
+            def actual = summary.modules[module].classes as int
+            if (actual != expected) {
+                throw new GradleException("${module}: expected ${expected} legacy classes, found ${actual}")
+            }
+        }
+
+        def requiredReports = [
+            'classes.csv', 'functional_classes.csv', 'body_content.csv', 'api_references.csv',
+            'cross_module_references.csv', 'resources.csv', 'registry_ids.csv',
+            'metadata_variants.csv', 'nbt_keys.csv', 'packets.csv', 'packet_messages.csv',
+            'config_options.csv', 'mixins.csv', 'access_transformers.csv',
+            'reflection.csv', 'coremods.csv', 'world_providers.csv',
+            'celestial_bodies.csv', 'client_only_candidates.csv'
+        ]
+        requiredReports.each { report ->
+            if (!file("analysis/reports/${report}").isFile()) {
+                throw new GradleException("Missing preserved audit report: ${report}")
+            }
+        }
+
+        ['Galacticraft-1.12.2-4.0.7.jar', 'AsmodeusCore-1.12.2-1.0.5.jar',
+         'GalaxySpace-1.12.2-2.2.0.jar'].each { legacyJar ->
+            if (!file("legacy-jars/${legacyJar}").isFile()) {
+                throw new GradleException("Missing preserved legacy input: ${legacyJar}")
+            }
+        }
+    }
+}
+
+tasks.register('verifyPortLayout') {
+    group = 'verification'
+    description = 'Checks the three port JARs and source isolation rules.'
+    dependsOn ':galacticraft:jar', ':asmodeuscore:jar', ':galaxyspace:jar'
+
+    doLast {
+        def artifacts = [
+            galacticraft : file("galacticraft/build/libs/galacticraft-legacy-port-${version}.jar"),
+            asmodeuscore: file("asmodeuscore/build/libs/asmodeuscore-legacy-port-${version}.jar"),
+            galaxyspace  : file("galaxyspace/build/libs/galaxyspace-legacy-port-${version}.jar")
+        ]
+
+        artifacts.each { module, artifact ->
+            if (!artifact.isFile() || artifact.length() == 0) {
+                throw new GradleException("Missing or empty port JAR for ${module}: ${artifact}")
+            }
+
+            new ZipFile(artifact).withCloseable { zip ->
+                def names = zip.entries().collect { it.name }
+                if (!names.contains('META-INF/mods.toml') || !names.contains('pack.mcmeta')) {
+                    throw new GradleException("${artifact.name} is missing Forge metadata")
+                }
+                def forbidden = names.find { entry ->
+                    entry.startsWith('analysis/') || entry.startsWith('legacy-jars/') ||
+                        entry.endsWith('.java') || entry.endsWith('.jar')
+                }
+                if (forbidden != null) {
+                    throw new GradleException("${artifact.name} contains forbidden input: ${forbidden}")
+                }
+            }
+        }
+
+        def requiredDocs = [
+            'LEGACY_AUDIT.md', 'ARCHITECTURE.md', 'REGISTRY_MAPPING.md',
+            'MIXIN_MAPPING.md', 'PORTING_STATUS.md', 'TEST_PLAN.md',
+            'PORTING_NOTES.md', 'PHASE2_REPORT.md', 'PHASE3_REPORT.md',
+            'OREDICT_TO_TAGS.md', 'PHASE4_REPORT.md', 'PHASE4_METADATA_MAPPING.md',
+            'PHASE4_TAG_MAPPING.md', 'PHASE4_ENERGY.md', 'PHASE4_FLUIDS.md',
+            'PHASE4_ASSET_PROVENANCE.md', 'PHASE5_REPORT.md', 'PHASE6_REPORT.md',
+            'PHASE7_REPORT.md', 'PHASE7_WIRE_AUDIT.md', 'PHASE7_ENERGY_NETWORK.md',
+            'PHASE7_PERFORMANCE.md', 'PHASE8_REPORT.md', 'PHASE8_OXYGEN_AUDIT.md',
+            'PHASE8_SPACE_SURVIVAL.md', 'PHASE8_ASSET_PROVENANCE.md'
+        ]
+        requiredDocs.each { document ->
+            if (!file("docs/${document}").isFile()) {
+                throw new GradleException("Missing required document: ${document}")
+            }
+        }
+
+        def mappingFile = file('docs/registry-mapping.json')
+        if (!mappingFile.isFile()) {
+            throw new GradleException("Missing Phase 3 development mapping: ${mappingFile}")
+        }
+        def mapping = new JsonSlurper().parse(mappingFile)
+        def allowedConversions = ['DIRECT', 'SPLIT_METADATA', 'BLOCKSTATE', 'REMOVED', 'DEFERRED', 'UNKNOWN'] as Set
+        def allowedStatuses = ['Not started', 'Audited', 'In progress', 'Compiles', 'Testable', 'Complete', 'Blocked'] as Set
+        def requiredMappingFields = [
+            'legacyModId', 'legacyRegistryName', 'legacyMetadata', 'legacyDisplayName',
+            'modernModId', 'modernRegistryName', 'conversionType', 'status', 'notes'
+        ]
+        if (mapping.runtimeConsumed != false || mapping.mappings?.size() != 41) {
+            throw new GradleException('Phase 3 mapping must contain 41 development-only entries')
+        }
+        mapping.mappings.eachWithIndex { entry, index ->
+            def missing = requiredMappingFields.find { field -> !entry.containsKey(field) || entry[field] == null }
+            if (missing != null) {
+                throw new GradleException("Phase 3 mapping entry ${index} is missing ${missing}")
+            }
+            if (!allowedConversions.contains(entry.conversionType)) {
+                throw new GradleException("Phase 3 mapping entry ${index} has invalid conversion ${entry.conversionType}")
+            }
+            if (!allowedStatuses.contains(entry.status)) {
+                throw new GradleException("Phase 3 mapping entry ${index} has invalid status ${entry.status}")
+            }
+        }
+        def duplicateModernIds = mapping.mappings.groupBy {
+            "${it.modernModId}:${it.modernRegistryName}"
+        }.findAll { ignored, entries -> entries.size() > 1 }.keySet()
+        if (!duplicateModernIds.isEmpty()) {
+            throw new GradleException("Duplicate Phase 3 modern registry IDs: ${duplicateModernIds}")
+        }
+
+        def phase4ManifestFile = file('analysis/generated/phase4_manifest.json')
+        if (!phase4ManifestFile.isFile()) {
+            throw new GradleException("Missing Phase 4 manifest: ${phase4ManifestFile}")
+        }
+        def phase4Manifest = new JsonSlurper().parse(phase4ManifestFile)
+        if (phase4Manifest.phase != 4 || phase4Manifest.runtime_consumed != false) {
+            throw new GradleException('Phase 4 manifest must be development-only and declare phase 4')
+        }
+        if (phase4Manifest.formal_registry_count != 198 || phase4Manifest.entries?.size() != 198) {
+            throw new GradleException('Phase 4 manifest must contain exactly the reviewed 198-entry batch')
+        }
+        def duplicatePhase4Ids = phase4Manifest.entries.groupBy {
+            "${it.modern_modid}:${it.modern_id}"
+        }.findAll { ignored, entries -> entries.size() > 1 }.keySet()
+        if (!duplicatePhase4Ids.isEmpty()) {
+            throw new GradleException("Duplicate Phase 4 modern registry IDs: ${duplicatePhase4Ids}")
+        }
+        def requiredPhase4Outputs = [
+            'phase4_batch_candidates.csv', 'phase4_registry_mapping.csv',
+            'phase4_resource_report.csv', 'phase4_lang_mapping.csv',
+            'phase4_recipe_report.csv', 'phase4_block_properties.csv',
+            'phase4_resource_validation.csv'
+        ]
+        requiredPhase4Outputs.each { output ->
+            if (!file("analysis/generated/${output}").isFile()) {
+                throw new GradleException("Missing Phase 4 generated review output: ${output}")
+            }
+        }
+    }
+}
+
+tasks.register('validatePhase4Resources', Exec) {
+    group = 'verification'
+    description = 'Validates every selected Phase 4 registry resource, tag, loot, language and recipe reference.'
+    workingDir rootDir
+    commandLine((findProperty('pythonExecutable') ?: 'python').toString(), 'tools/validate_phase4_resources.py')
+    inputs.files(
+        'tools/validate_phase4_resources.py',
+        'analysis/generated/phase4_manifest.json',
+        'analysis/generated/phase4_registry_mapping.csv',
+        'analysis/generated/phase4_batch_candidates.csv',
+        'analysis/generated/phase4_resource_report.csv',
+        'analysis/generated/phase4_lang_mapping.csv',
+        'analysis/generated/phase4_block_properties.csv'
+    )
+    inputs.dir('galacticraft/src/main/resources')
+    inputs.dir('galacticraft/src/generated/resources')
+    inputs.dir('galaxyspace/src/main/resources')
+    inputs.dir('galaxyspace/src/generated/resources')
+    outputs.files(
+        'analysis/generated/phase4_recipe_report.csv',
+        'analysis/generated/phase4_resource_validation.csv'
+    )
+}
+
+def phase16ForbiddenSource = [
+    'org.spongepowered.asm.mixin',
+    'java.lang.reflect.',
+    'setAccessible(',
+    'Class.forName(',
+    'IClassTransformer',
+    'IFMLLoadingPlugin',
+    'net.minecraft.launchwrapper'
+]
+
+// Reviewed call sites with no public Forge 47.4.10 replacement. Each entry allows only the listed
+// tokens in one file whose LF-normalised SHA-256 is pinned; any edit needs a new review.
+def phase16SourceExceptions = [
+    'galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/client/LanderCamera.java': [
+        tokens: ['java.lang.reflect.'],
+        sha256: '71edc7274e817dec6da52d3220ade3bd2ac9a0859152873e16385e9a5b693cbf',
+        reason: 'Original EntityLander 15-block camera; Camera.setPosition is protected and Forge 47 has no camera position or distance hook'
+    ],
+    'galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/mixin/w1/LevelPlanetTimeMixin.java': [
+        tokens: ['org.spongepowered.asm.mixin'],
+        sha256: '69bafc3c6f7093ccd51c82a712ab9c7785bfc16bfdb5995d920647674b445931',
+        reason: 'W1 WorldProviderSpace planet day length; LevelTimeAccess.getTimeOfDay is an interface default with no Forge 47 hook'
+    ]
+]
+
+// Reviewed runtime patch resources. Same pinning rule as source exceptions; any other mixins*.json,
+// access transformer or edit of a pinned file is still rejected.
+def phase16ResourceExceptions = [
+    'galacticraft/src/main/resources/mixins.galacticraftcore.w1.json': [
+        sha256: 'cafd13bf2f080dd68bb4e4ba0ada5f46ae4fa933446335720580c3471732aaa5',
+        reason: 'W1 single mixin config for LevelPlanetTimeMixin'
+    ]
+]
+
+def phase16NormalisedSha256 = { File source ->
+    def text = new String(source.bytes, 'UTF-8').replace('\r\n', '\n')
+    java.security.MessageDigest.getInstance('SHA-256').digest(text.getBytes('UTF-8')).encodeHex().toString()
+}
+
+// Returns every violation instead of stopping at the first, so a report shows the whole picture.
+def phase16SourceViolations = { File baseDir, List<File> sourceRoots, Map exceptions, Map resourceExceptions = [:] ->
+    def violations = []
+    def seenExceptions = [] as Set
+    def seenResources = [] as Set
+    sourceRoots.each { root ->
+        if (!root.isDirectory()) {
+            return
+        }
+        root.eachFileRecurse(groovy.io.FileType.FILES) { source ->
+            def relative = baseDir.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+            def lower = source.name.toLowerCase(Locale.ROOT)
+            if ((lower.startsWith('mixins') && lower.endsWith('.json')) ||
+                lower.contains('accesstransformer') ||
+                lower.endsWith('_at.cfg')) {
+                def resource = resourceExceptions[relative]
+                if (resource == null) {
+                    violations << "Forbidden runtime patch resource: ${relative}".toString()
+                } else {
+                    seenResources << relative
+                    def actualResource = phase16NormalisedSha256(source)
+                    if (actualResource != resource.sha256) {
+                        violations << "Phase 16 resource exception for ${relative} is pinned to ${resource.sha256} but the file is ${actualResource}; review the change and update the pin".toString()
+                    }
+                }
+            }
+            if (!lower.endsWith('.java')) {
+                return
+            }
+            def text = new String(source.bytes, 'UTF-8')
+            def found = phase16ForbiddenSource.findAll { text.contains(it) }
+            def exception = exceptions[relative]
+            if (exception == null) {
+                found.each { violations << "Forbidden Phase 16 runtime patch token '${it}' in ${relative}".toString() }
+                return
+            }
+            seenExceptions << relative
+            (found - exception.tokens).each {
+                violations << "Forbidden Phase 16 runtime patch token '${it}' in ${relative} (not covered by its exception)".toString()
+            }
+            (exception.tokens - found).each {
+                violations << "Stale Phase 16 exception: '${it}' no longer appears in ${relative}".toString()
+            }
+            def actual = phase16NormalisedSha256(source)
+            if (actual != exception.sha256) {
+                violations << "Phase 16 exception for ${relative} is pinned to ${exception.sha256} but the file is ${actual}; review the change and update the pin".toString()
+            }
+        }
+    }
+    (exceptions.keySet() - seenExceptions).each {
+        violations << "Stale Phase 16 exception: ${it} does not exist".toString()
+    }
+    (resourceExceptions.keySet() - seenResources).each {
+        violations << "Stale Phase 16 resource exception: ${it} does not exist".toString()
+    }
+    violations
+}
+
+tasks.register('verifyPhase16PatchIsolationSelfTest') {
+    group = 'verification'
+    description = 'Proves the Phase 16 source gate still rejects real violations next to its reviewed exceptions.'
+
+    doLast {
+        def work = layout.buildDirectory.dir('tmp/phase16-gate-self-test').get().asFile
+        work.deleteDir()
+        def writeCase = { String name, Map<String, String> files ->
+            def base = new File(work, name)
+            files.each { path, content ->
+                def target = new File(base, path)
+                target.parentFile.mkdirs()
+                target.setBytes(content.getBytes('UTF-8'))
+            }
+            base
+        }
+        def allowedPath = 'mod/src/main/java/Allowed.java'
+        def allowedText = 'import java.lang.reflect.Method;\nclass Allowed { Method m; }\n'
+        def allowedSha = writeCase('pin', [(allowedPath): allowedText]).with {
+            phase16NormalisedSha256(new File(it, allowedPath))
+        }
+        def exceptions = [(allowedPath): [tokens: ['java.lang.reflect.'], sha256: allowedSha, reason: 'self-test']]
+        def allowedMixinJson = 'mod/src/main/resources/mixins.allowed.json'
+        def allowedMixinText = '{"mixins":["A"]}\n'
+        def allowedMixinSha = writeCase('pin-resource', [(allowedMixinJson): allowedMixinText]).with {
+            phase16NormalisedSha256(new File(it, allowedMixinJson))
+        }
+        def resourceExceptions = [(allowedMixinJson): [sha256: allowedMixinSha, reason: 'self-test']]
+        def cases = [
+            [name: 'clean', files: [(allowedPath): allowedText, 'mod/src/main/java/Clean.java': 'class Clean {}\n'], expect: []],
+            [name: 'pinned-exception', files: [(allowedPath): allowedText], expect: []],
+            [name: 'pinned-exception-crlf', files: [(allowedPath): allowedText.replace('\n', '\r\n')], expect: []],
+            [name: 'exception-edited', files: [(allowedPath): allowedText + '// edited\n'], expect: ['is pinned to']],
+            [name: 'exception-extra-token', files: [(allowedPath): allowedText + 'class X { void f() throws Exception { Class.forName("a"); } }\n'],
+             expect: ["'Class.forName(' in ${allowedPath} (not covered", 'is pinned to']],
+            [name: 'exception-token-removed', files: [(allowedPath): 'class Allowed {}\n'], expect: ['no longer appears', 'is pinned to']],
+            [name: 'exception-missing', files: ['mod/src/main/java/Clean.java': 'class Clean {}\n'], expect: ['does not exist']],
+            [name: 'same-content-other-path', files: [(allowedPath): allowedText, 'mod/src/main/java/Copy.java': allowedText],
+             expect: ["'java.lang.reflect.' in mod/src/main/java/Copy.java"]],
+            [name: 'mixin-json', files: [(allowedPath): allowedText, 'mod/src/main/resources/mixins.mod.json': '{}'],
+             expect: ['Forbidden runtime patch resource: mod/src/main/resources/mixins.mod.json']],
+            [name: 'mixin-json-pinned', files: [(allowedPath): allowedText, (allowedMixinJson): allowedMixinText], expect: [], resources: true],
+            [name: 'mixin-json-pinned-edited', files: [(allowedPath): allowedText, (allowedMixinJson): '{"mixins":["A","B"]}\n'],
+             expect: ['Phase 16 resource exception for ' + allowedMixinJson], resources: true],
+            [name: 'mixin-json-unlisted-next-to-pinned', files: [(allowedPath): allowedText, (allowedMixinJson): allowedMixinText,
+                'mod/src/main/resources/mixins.other.json': '{}'],
+             expect: ['Forbidden runtime patch resource: mod/src/main/resources/mixins.other.json'], resources: true],
+            [name: 'mixin-json-pinned-missing', files: [(allowedPath): allowedText],
+             expect: ['Stale Phase 16 resource exception: ' + allowedMixinJson], resources: true],
+            [name: 'mixin-class-unlisted', files: [(allowedPath): allowedText, (allowedMixinJson): allowedMixinText,
+                'mod/src/main/java/OtherMixin.java': 'import org.spongepowered.asm.mixin.Mixin;\nclass OtherMixin {}\n'],
+             expect: ["'org.spongepowered.asm.mixin' in mod/src/main/java/OtherMixin.java"], resources: true],
+            [name: 'access-transformer', files: [(allowedPath): allowedText, 'mod/src/main/resources/META-INF/accesstransformer.cfg': ''],
+             expect: ['Forbidden runtime patch resource: mod/src/main/resources/META-INF/accesstransformer.cfg']]
+        ]
+        phase16ForbiddenSource.eachWithIndex { token, index ->
+            def tokenPath = "mod/src/main/java/T${index}.java".toString()
+            cases << [name: "token-${index}", files: [(allowedPath): allowedText, (tokenPath): "// ${token}\n".toString()],
+                      expect: ["'${token}' in ${tokenPath}".toString()]]
+        }
+        def failures = []
+        cases.each { testCase ->
+            def base = writeCase(testCase.name, testCase.files)
+            def violations = phase16SourceViolations(base, [new File(base, 'mod/src/main')], exceptions,
+                testCase.resources ? resourceExceptions : [:])
+            def unmatched = testCase.expect.findAll { expected -> !violations.any { it.contains(expected) } }
+            if (!unmatched.isEmpty() || violations.size() != testCase.expect.size()) {
+                failures << "${testCase.name}: expected ${testCase.expect}, got ${violations}".toString()
+            }
+        }
+        work.deleteDir()
+        if (!failures.isEmpty()) {
+            throw new GradleException("Phase 16 gate self-test failed:\n" + failures.join('\n'))
+        }
+        logger.lifecycle("Phase 16 gate self-test: ${cases.size()} cases passed")
+    }
+}
+
+tasks.register('verifyPhase16PatchIsolation') {
+    group = 'verification'
+    description = 'Verifies Phase 16 disposition completeness and that legacy runtime patching is absent.'
+    dependsOn ':galacticraft:jar', ':asmodeuscore:jar', ':galaxyspace:jar'
+    dependsOn 'verifyPhase16PatchIsolationSelfTest'
+
+    doLast {
+        def requiredRows = [
+            'phase16_mixin_disposition.csv': 12,
+            'phase16_coremod_disposition.csv': 30,
+            'phase16_at_disposition.csv': 244,
+            'phase16_reflection_disposition.csv': 229
+        ]
+        requiredRows.each { name, expected ->
+            def evidence = file("analysis/generated/${name}")
+            if (!evidence.isFile()) {
+                throw new GradleException("Missing Phase 16 disposition evidence: ${evidence}")
+            }
+            def rows = evidence.readLines('UTF-8').findAll { !it.trim().isEmpty() }.size() - 1
+            if (rows != expected) {
+                throw new GradleException("${name} has ${rows} rows; expected ${expected}")
+            }
+        }
+
+        ['docs/MIXIN_MAPPING.md', 'docs/PHASE16_REPORT.md'].each { path ->
+            if (!file(path).isFile()) {
+                throw new GradleException("Missing Phase 16 document: ${path}")
+            }
+        }
+
+        def sourceRoots = [
+            file('galacticraft/src/main'),
+            file('asmodeuscore/src/main'),
+            file('galaxyspace/src/main')
+        ]
+        def violations = phase16SourceViolations(rootDir, sourceRoots, phase16SourceExceptions, phase16ResourceExceptions)
+        if (!violations.isEmpty()) {
+            throw new GradleException("Phase 16 patch isolation failed:\n" + violations.join('\n'))
+        }
+        phase16SourceExceptions.each { path, exception ->
+            logger.lifecycle("Phase 16 reviewed exception: ${path} ${exception.tokens} sha256 ${exception.sha256} (${exception.reason})")
+        }
+        phase16ResourceExceptions.each { path, exception ->
+            logger.lifecycle("Phase 16 reviewed resource: ${path} sha256 ${exception.sha256} (${exception.reason})")
+        }
+        // Published JAR entries allowed by a resource exception, keyed by module.
+        def allowedJarEntries = [galacticraft: ['mixins.galacticraftcore.w1.json':
+            phase16ResourceExceptions['galacticraft/src/main/resources/mixins.galacticraftcore.w1.json'].sha256]]
+
+        ['galacticraft', 'asmodeuscore', 'galaxyspace'].each { module ->
+            def jars = fileTree("${module}/build/libs").matching {
+                include "*-${rootProject.version}.jar"
+                exclude '*-sources.jar'
+            }.files
+            if (jars.size() != 1) {
+                throw new GradleException("Expected one runtime JAR for ${module}, found ${jars.size()}")
+            }
+            new ZipFile(jars.first()).withCloseable { zip ->
+                def allowed = allowedJarEntries[module] ?: [:]
+                allowed.each { name, sha ->
+                    def entry = zip.getEntry(name)
+                    if (entry == null) {
+                        throw new GradleException("${module} JAR is missing reviewed entry ${name}")
+                    }
+                    def text = new String(zip.getInputStream(entry).bytes, 'UTF-8').replace('\r\n', '\n')
+                    def actual = java.security.MessageDigest.getInstance('SHA-256').digest(text.getBytes('UTF-8')).encodeHex().toString()
+                    if (actual != sha) {
+                        throw new GradleException("${module} JAR entry ${name} is ${actual}, expected reviewed ${sha}")
+                    }
+                }
+                def forbiddenEntry = zip.entries().find { entry ->
+                    def lower = entry.name.toLowerCase(Locale.ROOT)
+                    (!allowed.containsKey(entry.name) && lower.contains('mixins') && lower.endsWith('.json')) ||
+                        lower.contains('accesstransformer') ||
+                        lower.endsWith('_at.cfg') ||
+                        lower.contains('micdoodletransformer') ||
+                        lower.contains('micdoodleplugin')
+                }
+                if (forbiddenEntry != null) {
+                    throw new GradleException("${module} JAR contains legacy patch entry: ${forbiddenEntry.name}")
+                }
+            }
+        }
+    }
+}
+
+tasks.register('verifyLegacyWorldConverter', Exec) {
+    group = 'verification'
+    description = 'Runs the dependency-free Phase 18 NBT, inventory, palette and registry converter tests.'
+    workingDir rootDir
+    commandLine((findProperty('pythonExecutable') ?: 'python').toString(), '-m', 'unittest', 'discover',
+        '-s', 'tools/legacy_world_converter', '-p', 'test_*.py', '-v')
+    inputs.files(
+        'tools/legacy_world_converter/converter.py',
+        'tools/legacy_world_converter/nbt.py',
+        'tools/legacy_world_converter/test_converter.py',
+        'analysis/generated/phase4_registry_mapping.csv'
+    )
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyLegacyAudit')
+    dependsOn tasks.named('verifyPortLayout')
+    dependsOn tasks.named('validatePhase4Resources')
+    dependsOn tasks.named('verifyPhase16PatchIsolation')
+    dependsOn tasks.named('verifyLegacyWorldConverter')
+}
+
+// The GalaxySpace run is the integration run because it loads all three projects.
+tasks.register('runClient') {
+    group = 'forgegradle runs'
+    description = 'Runs the integrated client with all three port modules.'
+    dependsOn ':galaxyspace:runClient'
+}
+
+tasks.register('runServer') {
+    group = 'forgegradle runs'
+    description = 'Runs the integrated dedicated server with all three port modules.'
+    dependsOn ':galaxyspace:runServer'
+}
+
+tasks.register('runGameTestServer') {
+    group = 'forgegradle runs'
+    description = 'Runs the integrated Forge GameTest server.'
+    dependsOn ':galaxyspace:runGameTestServer'
+}
+
+tasks.register('runData') {
+    group = 'forgegradle runs'
+    description = 'Generates reviewed port content data for all three modules.'
+    dependsOn ':galacticraft:runData', ':asmodeuscore:runData', ':galaxyspace:runData'
+}
+
+tasks.register('runServerWithoutGalaxySpace') {
+    group = 'forgegradle runs'
+    description = 'Runs Galacticraft and AsmodeusCore without GalaxySpace to verify the default thermal provider.'
+    dependsOn ':asmodeuscore:runServer'
+}

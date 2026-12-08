@@ -1,0 +1,5 @@
+{"turn": 0, "event": "started", "backend": "codex"}
+{"turn": 1, "event": "codex_error", "error": "{\"type\": \"error\", \"message\": \"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 2nd, 2026 3:19 AM.\"}"}
+{"turn": 1, "event": "codex_error", "error": "{\"type\": \"turn.failed\", \"error\": {\"message\": \"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 2nd, 2026 3:19 AM.\"}}"}
+{"turn": 1, "event": "backend_error", "error_type": "RuntimeError", "error": "Codex run failed; see codex.log"}
+{"turn": 1, "event": "finished", "status": "backend_error"}

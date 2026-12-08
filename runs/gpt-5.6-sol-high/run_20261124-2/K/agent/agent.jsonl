@@ -1,0 +1,3 @@
+{"turn": 0, "event": "started", "backend": "codex"}
+{"turn": 1, "event": "backend_error", "error_type": "RuntimeError", "error": "Codex wrapper failed; see the turn logs"}
+{"turn": 1, "event": "finished", "status": "backend_error"}

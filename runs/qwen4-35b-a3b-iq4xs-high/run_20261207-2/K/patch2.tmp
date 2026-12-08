@@ -1,0 +1,21 @@
+*** Begin Patch
+*** Update File: port/PlanetClockProbe.java
+@@
+         ticks++;
+         if (ticks == PROBE_TICK) {
+             report(server.getLevel(Level.OVERWORLD), false);
+             report(moon, true);
++            report(server.getLevel(GCDimensions.MARS), true);
++            report(server.getLevel(GCDimensions.VENUS), true);
++            report(server.getLevel(GCDimensions.ASTEROIDS), true);
+             if (moon != null) for (int[] c : lightChunks()) light(moon, c[0], c[1]);
+         }
+@@
+         long planetTime = PlanetClock.planetTime(level);
+-        float expected = planet ? PlanetClock.celestialAngle(planetTime, 1.0F, PlanetClock.dayLength(level.dimension())) : vanilla;
++        long dayLength = PlanetClock.dayLength(level.dimension());
++        // WorldProviderAsteroids.func_76563_a (original 70-72) fixes the angle at 0.25F; the other
++        // bodies use WorldProviderSpace.calculateCelestialAngle with their own day length.
++        float expected = !planet ? vanilla : (dayLength > 0L ? PlanetClock.celestialAngle(planetTime, 1.0F, dayLength) : 0.25F);
+         double rain = 1.0 - level.getRainLevel(1.0F) * 5.0F / 16.0, thunder = 1.0 - level.getThunderLevel(1.0F) * 5.0F / 16.0;
+*** End Patch

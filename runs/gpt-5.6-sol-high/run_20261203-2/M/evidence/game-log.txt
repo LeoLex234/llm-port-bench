@@ -1,0 +1,8 @@
+[19:41:07] [Server thread/INFO]: Player Mika joined the game
+[19:44:52] [Server thread/INFO]: [chat] Mika: 太陽能板陣列上面放了一塊板子擋住，電量表很快就掉了，但有時候要等一下才掉
+[19:45:30] [Server thread/INFO]: [chat] Mika: 伺服器卡的時候（大家在炸東西那陣子），太陽能板旁邊放了東西擋住，發電量有時沒有立刻下降，過幾秒才變
+[19:45:41] [Server thread/INFO]: [chat] Mika: 伺服器不卡的時候一放上去就立刻少一格，所以我不確定是不是我看錯
+[19:46:10] [Server thread/INFO]: [chat] Mika: 另外農地上面蓋了屋頂以後，小麥還是多長了一階才停，這個應該是正常的吧？
+[19:47:02] [Server thread/INFO]: [chat] Mika: 火把拿掉之後，旁邊的怪物生成也是晚一點才恢復，我覺得這是正常的延遲
+[19:52:03] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2041ms or 40 ticks behind
+[19:52:19] [Server thread/INFO]: [chat] Mika: 剛才那次卡頓我又試了一次，擋板放上去後一秒內量到的還是 9 格都能發電

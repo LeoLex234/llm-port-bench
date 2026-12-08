@@ -1,0 +1,7 @@
+TASK=<WORKSPACE>\galacticraft-legacy-port\.codex-logs\20261201-225258.task.md
+LOG=<WORKSPACE>\galacticraft-legacy-port\.codex-logs\20261201-225258.log
+SESSION=01a23218-3a67-74f2-9ba1-220e8e5d85a9
+QUOTA_BEFORE 5h=2.0% week=6.0% (as of 12-01 22:52)
+QUOTA_AFTER 5h=2.0% week=6.0% (as of 12-01 22:52)
+--- last message ---
+EXIT_CODE=1

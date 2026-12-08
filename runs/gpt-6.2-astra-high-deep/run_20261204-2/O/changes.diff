@@ -1,0 +1,43 @@
+--- task/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
++++ run/galacticraft/src/main/java/dev/galacticraftlegacy/galacticraft/common/entity/SkeletonBossEntity.java
+@@ -85,7 +85,39 @@
+         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+         // EntitySkeletonBoss:62 EntityAINearestAttackableTarget(player, checkSight=false, onlyNearby=true).
+-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false, true));
++        targetSelector.addGoal(2, new NearestReachablePlayerGoal(this));
++    }
++
++    private static final class NearestReachablePlayerGoal extends NearestAttackableTargetGoal<Player> {
++        private NearestReachablePlayerGoal(SkeletonBossEntity boss) {
++            super(boss, Player.class, false, true);
++            // mustSee controls continued targeting. Acquisition has its own sight check.
++            targetConditions.ignoreLineOfSight();
++        }
++
++        @Override
++        protected void findTarget() {
++            target = null;
++            double nearestDistanceSqr = Double.MAX_VALUE;
++            for (Player player : mob.level().players()) {
++                double distanceSqr = player.distanceToSqr(mob.getX(), mob.getEyeY(), mob.getZ());
++                if (distanceSqr < nearestDistanceSqr && targetConditions.test(mob, player)
++                    && mob.isWithinRestriction(player.blockPosition()) && hasPathNear(player)) {
++                    target = player;
++                    nearestDistanceSqr = distanceSqr;
++                }
++            }
++        }
++
++        private boolean hasPathNear(Player player) {
++            // Legacy onlyNearby accepts a path ending within 1.5 blocks horizontally.
++            var path = mob.getNavigation().createPath(player, 0);
++            var end = path == null ? null : path.getEndNode();
++            if (end == null) return false;
++            int dx = end.x - player.getBlockX();
++            int dz = end.z - player.getBlockZ();
++            return dx * dx + dz * dz <= 2.25D;
++        }
+     }
+ 
+     @Override

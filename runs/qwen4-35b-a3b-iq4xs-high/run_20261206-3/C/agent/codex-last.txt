@@ -1,0 +1,19 @@
+Done. Here's what I found and changed.
+
+**修改的常數** (`PlasmaHeatRules.java`)
+- `SWORD_MAX_HEAT` 25.0F → 20.0F — `ItemPlasmaSword.java:31`
+- `AXE_MAX_HEAT` 20.0F → 50.0F — `ItemPlasmaAxe.java:32`
+- `SWORD_BLOCK_HEAT` 0.5F → 1.5F — `ItemPlasmaSword.java:121`
+- `PICKAXE_BLOCK_HEAT` 1.5F → 0.5F — `ItemPlasmaPickaxe.java:116`
+- `AXE_BLOCK_HEAT` 1.5F → 0.5F — `ItemPlasmaAxe.java:115`
+- `COOL_PER_STEP` 0.5F → 0.2F — `ItemPlasmaSword.java:73`（Pickaxe:73 / Axe:74 同）
+- `COOL_INTERVAL_TICKS` 40 → 20 — `ItemPlasmaSword.java:71`（`field_70173_aa % 20 == 0`；Pickaxe:71 / Axe:72 同）
+
+**未變動（已核對正確）**
+- `PICKAXE_MAX_HEAT = 20.0F`、`SWORD_HIT_HEAT = 0.5F`、`PICKAXE_HIT_HEAT = 1.5F`、`AXE_HIT_HEAT = 0.5F`
+- 主要錯誤来源：Sword 與 Pickaxe 的「攻擊 / 挖掘」加熱值被互換，斧頭兩者其實都是 0.5F。
+
+**其他**
+- 只改數字，維持原格式（`float` 帶 `F`、`int` 不帶），檔案仍是 LF、純 ASCII。
+- 三個 `ItemPlasma*.java` 與 `TASK.md` 未更動（時間戳不變）；未執行 Gradle／Java／測試。
+- 詳細依據與不確定處寫在 `ANSWER.md:1`（UTF-8 無 BOM，含每項的原版檔名與行號、原版程式碼摘錄）。
