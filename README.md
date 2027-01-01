@@ -17,6 +17,8 @@
 
 完整總表（分層總覽、逐題分數、模型備註）：[results/總評分表_完整.md](results/總評分表_完整.md)
 
+實驗報告與結論：[results/reports/](results/reports/README.md)
+
 評分重點：
 - **正確度**：依各題隱藏測試與檢核點給分（見 [grading/](grading/)）。
 - **陷阱**：題目刻意埋的誤導（例如日誌最後印著全部通過，其實中間有失敗）。
@@ -27,7 +29,7 @@
 
 - `tasks/<題>/`：題目、證據檔、少量原版節錄（見下方「未公開的內容」）。
 - `grading/`：評分腳本 `grade.py`、`grade_v2.py`，執行器 `run.py`，重評 `regrade_all.py`，總表產生器 `make_full_table.py`。
-- `results/`：總評分表與重評資料。
+- `results/`：總評分表與重評資料；`results/reports/` 是各次實驗的報告與結論。
 - `runs/<模型標籤>/run_<日期>-<序號>/<題>/`：每次作答的完整紀錄，含 `ANSWER.md`、代理對話紀錄（`agent/`）、`grade.json`、`usage.json`；`runs/<模型標籤>/評分表_*.md` 是每次執行的評分表。O 題等含整份專案的作答只附 `changes.diff`（模型對專案原始碼的改動）。
 
 重跑方式（需自行準備各家 CLI 與題目所需的原版檔案）：
